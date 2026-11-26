@@ -392,6 +392,41 @@ a.gl:hover,a.gl:focus-visible{background:color-mix(in srgb,var(--ax,#3d97ab) 16%
 .survey-pop img{width:100%;max-width:150px;aspect-ratio:1;background:#fff;border-radius:8px;padding:6px;box-sizing:border-box}
 .survey-pop small{opacity:.7;font-size:12px}
 @media (max-width:760px){.survey-bar{top:104px;right:8px}.survey-bar .sv-long{display:none}.survey-bar .sv-ttl{display:none}.survey-pop{top:146px;right:8px}.survey-pop .sv-grid{grid-template-columns:repeat(3,1fr);gap:6px}}
+/* Student works gallery */
+.survey-bar .wk-open{background:#f0a33b;color:#24303a;margin:0 2px}
+.survey-bar .wk-open:hover{background:#e8952a}
+html.wk-lock,html.wk-lock body{overflow:hidden}
+.wk{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#fffdf6;color:#24485b;font:15px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+.wk[hidden]{display:none}
+.wk-head{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,40px) 6px}
+.wk-head h2{margin:0;font-size:22px;font-weight:800}
+.wk-x{width:36px;height:36px;border:0;border-radius:50%;background:#eef3f0;color:#24485b;font-size:15px;cursor:pointer}
+.wk-tabs{display:flex;gap:8px;padding:6px clamp(16px,4vw,40px) 12px;border-bottom:1px solid #24485b22;overflow-x:auto}
+.wk-tabs button{flex:0 0 auto;display:flex;flex-direction:column;gap:1px;padding:8px 16px;border:1px solid #24485b33;border-radius:14px;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.wk-tabs button b{font-size:14px}.wk-tabs small{font-size:12px;opacity:.72}
+.wk-tabs button.on{background:#24485b;border-color:#24485b;color:#fff}
+.wk-tabs button:not(.on):hover{background:#e6f6e8}
+.wk-body{flex:1;overflow-y:auto;padding:14px clamp(16px,4vw,40px) 40px}
+.wk-note{margin:0 0 14px;font-size:13px;opacity:.78;max-width:80ch}
+.wk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.wk-card{display:flex;flex-direction:column;padding:0;border:1px solid #24485b22;border-radius:14px;overflow:hidden;background:#fff;color:inherit;text-align:left;text-decoration:none;cursor:pointer;font:inherit;transition:box-shadow .15s}
+.wk-card:hover{box-shadow:0 8px 24px #16384626}
+.wk-cover{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;background:#eaf2ee;overflow:hidden}
+.wk-cover img{width:100%;height:100%;object-fit:cover;object-position:top}
+.wk-txt{font-size:38px}
+.wk-cap{display:flex;flex-direction:column;gap:3px;padding:10px 12px 12px}
+.wk-cap b{font-size:14px;line-height:1.35}.wk-cap small{font-size:12px;opacity:.75}.wk-cap em{font-style:normal;font-size:12px;color:#a8621a}
+.wk-back{padding:7px 14px;border:0;border-radius:999px;background:#eef3f0;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.wk-body h3{margin:14px 0 4px;font-size:20px;line-height:1.3}
+.wk-by{margin:0 0 12px;font-size:13px}
+.wk-go{margin-left:8px;padding:5px 12px;border-radius:999px;background:#24485b;color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.wk audio{display:block;width:min(560px,100%);margin:0 0 12px}
+.wk-pages{display:flex;flex-direction:column;align-items:center;gap:12px}
+.wk-pages img{display:block;max-width:min(1100px,100%);height:auto;border:1px solid #24485b22;border-radius:6px;background:#fff}
+.wk-card:focus-visible,.wk-tabs button:focus-visible,.wk-x:focus-visible,.wk-back:focus-visible,.wk-go:focus-visible{outline:2px solid #f0a33b;outline-offset:2px}
+@media (max-width:760px){.wk-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.wk-head h2{font-size:19px}.survey-bar .wk-open{padding:7px 8px}}
+@media (max-width:1100px){.survey-bar .sv-long,.survey-bar .sv-ttl{display:none}}
+@media (max-width:760px){.survey-bar{max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:flex-end;border-radius:18px;padding:3px}.survey-bar a,.survey-bar button{padding:7px 8px}}
 .v3d .v3d-bar{top:56px}@media (max-width:760px){.v3d .v3d-bar{top:146px}}
 
 .lang-switch{position:fixed;top:12px;right:12px;z-index:60;display:flex;gap:2px;padding:3px;border-radius:999px;background:#fffdf6e6;box-shadow:0 4px 16px #1638462e;backdrop-filter:blur(6px);font:800 12px/1 system-ui,-apple-system,"Noto Sans TC","Hiragino Sans","Apple SD Gothic Neo",sans-serif}
@@ -1198,6 +1233,34 @@ renderCard=function(){
   const place=()=>{if(innerWidth>760){nav.style.top=pop.style.top='';return}const r=tools.getBoundingClientRect(),b=Math.max(r.height?r.bottom:0,52)+6;nav.style.top=b+'px';pop.style.top=(b+40)+'px'};
   place();addEventListener('resize',place);new MutationObserver(place).observe(document.body,{attributes:true,attributeFilter:['class']});
   document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!nav.contains(e.target))show(false)});
+ }}
+/* ---------- Student works gallery, AI agent challenge, opened from the survey bar ---------- */
+{const WK={"items": {"agent": [{"id": "a01", "zh": "兩地同桌：Family Echo Lab", "en": "Two Tables, One Home: Family Echo Lab", "fr": "Deux tables, un foyer : Family Echo Lab", "by": ["皮○玥"], "pages": ["works/a01/shot.jpg"], "audio": [], "video": [], "link": "https://two-tables-one-home.netlify.app", "site": true, "thumb": "works/a01/thumb.jpg"}, {"id": "a02", "zh": "Still a Mother, Still Whole：韓國離婚母親監護權支持", "en": "Still a Mother, Still Whole: custody support for divorced mothers in Korea", "fr": "Toujours mère : soutien à la garde pour les mères divorcées en Corée", "by": ["徐○瑀"], "pages": ["works/a02/shot.jpg"], "audio": [], "video": [], "link": "https://safe-harbor-wellbeing-guide.lovable.app/", "site": true, "thumb": "works/a02/thumb.jpg"}, {"id": "a03", "zh": "喘口氣：家庭照顧者喘息助理", "en": "Take a Breath: a respite assistant for family caregivers", "fr": "Souffler un peu : assistant de répit pour les aidants familiaux", "by": ["王○涵"], "pages": ["works/a03/shot.jpg"], "audio": [], "video": [], "link": "https://claude.ai/artifact/9RLg9C8D8rHXk3nPNppQdq", "site": true, "thumb": "works/a03/thumb.jpg"}, {"id": "a04", "zh": "她的第二人生：女性健康與生活陪伴站", "en": "Her Second Spring: a companion for women’s health and life", "fr": "Her Second Spring : accompagner la santé et la vie des femmes", "by": ["仲○歆"], "pages": ["works/a04/shot.jpg"], "audio": [], "video": [], "link": "https://1318091197-max.github.io/her-second-spring/", "site": true, "thumb": "works/a04/thumb.jpg"}, {"id": "a05", "zh": "咱來顧：長輩住院照顧助理", "en": "Zan Lai Gu: a care helper for hospitalised elders", "fr": "Zan Lai Gu : aide pour les aînés hospitalisés", "by": ["陳○澔"], "pages": ["works/a05/shot.jpg"], "audio": [], "video": [], "link": "https://app.zanlaigu.workers.dev/q", "site": true, "thumb": "works/a05/thumb.jpg"}, {"id": "a06", "zh": "我在台灣的日子", "en": "My days in Taiwan", "fr": "Mes jours à Taïwan", "by": ["詹○辰"], "pages": ["works/a06/shot.jpg"], "audio": [], "video": [], "link": "https://yuchendays-fu5v7aby.manus.space/", "site": true, "thumb": "works/a06/thumb.jpg"}, {"id": "a07", "zh": "Louise：從安錫到台北", "en": "Louise, from Annecy to Taipei", "fr": "Louise, d’Annecy à Taipei", "by": ["Louise"], "pages": ["works/a07/shot.jpg"], "audio": [], "video": [], "link": "https://annecy-to-taipei-trails.lovable.app/", "site": true, "thumb": "works/a07/thumb.jpg"}, {"id": "a08", "zh": "支持台灣單親家庭與兒童：尊嚴、權利與照顧", "en": "Supporting single parents and children in Taiwan", "fr": "Soutenir les familles monoparentales et les enfants à Taïwan", "by": ["李○熙"], "pages": ["works/a08/shot.jpg"], "audio": [], "video": [], "link": "https://taiwan-family-kindness-guide.lovable.app/", "site": true, "thumb": "works/a08/thumb.jpg"}, {"id": "a09", "zh": "TAIWAN INSIDE：明信片之外的台灣", "en": "Taiwan Inside: discover Taiwan beyond the postcard", "fr": "Taiwan Inside : Taïwan au-delà de la carte postale", "by": ["Levy"], "pages": ["works/a09/shot.jpg"], "audio": [], "video": [], "link": "https://taiwan-inside-student-life.lovable.app", "site": true, "thumb": "works/a09/thumb.jpg"}]}, "hidden": {"agent": 2}},bar=document.querySelector('.survey-bar');
+ if(bar){
+  const L=(document.documentElement.lang||'zh').slice(0,2),K=L==='en'?'en':L==='fr'?'fr':'zh';
+  const T={zh:{btn:'\u5b78\u751f\u4f5c\u54c1',ttl:'\u5b78\u751f\u4f5c\u54c1',note:'\u5b78\u751f\u8ab2\u5802\u4f5c\u696d\uff0c\u540c\u7d44\u91cd\u8907\u7e73\u4ea4\u5df2\u5408\u4f75\u70ba\u4e00\u4ef6\u3002\u5167\u5bb9\u672a\u7d93\u6559\u5e2b\u9010\u4e00\u6821\u8a02\uff0c\u6578\u64da\u8207\u5730\u5716\u8acb\u52ff\u76f4\u63a5\u5f15\u7528\u3002',close:'\u95dc\u9589',back:'\u8fd4\u56de\u4f5c\u54c1\u5217\u8868',open:'\u958b\u555f\u7db2\u7ad9',page:'\u9801',by:'\u4f5c\u8005',hidden:'\u53e6\u6709 __N__ \u4ef6\u7db2\u7ad9\u9700\u767b\u5165\u624d\u80fd\u958b\u555f\uff0c\u66ab\u672a\u5217\u51fa\u3002',listen:'\u97f3\u8a0a',site:'\u7db2\u7ad9',link:'\u7dda\u4e0a\u4f5c\u54c1',agN:'2026 東吳大學 AI 代理人創作競賽參賽作品，依繳交時間排列，不代表得獎名次；同一連結的共同作品已合併。內容未經教師逐一校訂，請勿直接引用其中數據或法律資訊。',hidA:'另有 __N__ 件作品連結需登入、已失效或為本機檔案，無法公開開啟，暫未列出。',cats:{agent:['AI 代理人競賽','東亞家庭與社會場 · 2026']}},
+   en:{btn:'Student works',ttl:'Student works',note:'Coursework by students; identical group submissions are merged. Not individually reviewed by the instructor, so please do not cite the data or maps directly.',close:'Close',back:'Back to all works',open:'Open site',page:'pp.',by:'By',hidden:'__N__ more websites require a login to open and are not listed yet.',listen:'Audio',site:'Website',link:'Online work',agN:'Entries to the 2026 Soochow University AI Agent Creation Challenge, listed by submission time (not by prize ranking); joint entries sharing one link are merged. Not individually reviewed by the instructor, so please do not cite their data or legal information directly.',hidA:'__N__ more entries link to pages that need a login, have expired, or are local files, so they are not listed.',cats:{agent:['AI Agent Challenge','East Asian Family & Society · 2026']}},
+   fr:{btn:'Travaux d\u2019\u00e9tudiants',ttl:'Travaux d\u2019\u00e9tudiants',note:'Travaux de cours ; les rendus identiques d\u2019un m\u00eame groupe sont fusionn\u00e9s. Non relus un par un par l\u2019enseignante : merci de ne pas citer directement les donn\u00e9es ou les cartes.',close:'Fermer',back:'Retour \u00e0 la liste',open:'Ouvrir le site',page:'p.',by:'Par',hidden:'__N__ autres sites exigent une connexion et ne sont pas encore list\u00e9s.',listen:'Audio',site:'Site web',link:'\u0152uvre en ligne',agN:'Projets du concours 2026 de création d’agents IA de l’Université Soochow, classés par date de remise (et non par prix) ; les projets communs partageant un même lien sont fusionnés. Non relus un par un par l’enseignante : merci de ne pas citer directement leurs données ou informations juridiques.',hidA:'__N__ autres projets renvoient à des pages exigeant une connexion, expirées ou locales, et ne sont pas listés.',cats:{agent:['Concours d’agents IA','Famille et société en Asie de l’Est · 2026']}}}[K];
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const CATS=['agent'],btn=document.createElement('button');
+  btn.type='button';btn.className='wk-open';btn.textContent='\ud83c\udfa8 '+T.btn;btn.setAttribute('aria-haspopup','dialog');bar.insertBefore(btn,bar.querySelector('.sv-qr'));
+  const box=document.createElement('div');box.className='wk';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',T.ttl);
+  box.innerHTML='<div class="wk-head"><h2>'+T.ttl+'</h2><button type="button" class="wk-x" aria-label="'+T.close+'">\u2715</button></div><div class="wk-tabs" role="tablist">'+CATS.map(c=>'<button type="button" role="tab" data-c="'+c+'"><b>'+esc(T.cats[c][0])+'</b><small>'+esc(T.cats[c][1])+' \u00b7 '+WK.items[c].length+'</small></button>').join('')+'</div><div class="wk-body"></div>';
+  document.body.append(box);
+  const body=box.querySelector('.wk-body'),tabs=[...box.querySelectorAll('[role=tab]')];let cat='agent',last=null;
+  const stop=()=>body.querySelectorAll('audio').forEach(a=>a.pause());
+  const meta=e=>e.audio.length&&!e.pages.length?'\ud83c\udfa7 '+T.listen:e.site?'\ud83d\udd17 '+(e.pages.length&&(cat==='web'||cat==='agent')?T.site:T.link):e.pages.length+' '+T.page+(e.audio.length?' \u00b7 \ud83c\udfa7':'');
+  const card=e=>{const cover=e.thumb?'<img src="'+e.thumb+'" alt="" loading="lazy">':'<span class="wk-txt">'+(e.audio.length?'\ud83c\udfa7':'\ud83d\udd17')+'</span>',inner='<span class="wk-cover">'+cover+'</span><span class="wk-cap"><b>'+esc(e[K])+'</b><small>'+esc(e.by.join('\u3001'))+'</small><em>'+meta(e)+'</em></span>';
+   return e.pages.length||e.audio.length?'<button type="button" class="wk-card" data-id="'+e.id+'">'+inner+'</button>':'<a class="wk-card" href="'+e.link+'" target="_blank" rel="noopener noreferrer">'+inner+'</a>'};
+  const list=()=>{stop();tabs.forEach(t=>{const on=t.dataset.c===cat;t.setAttribute('aria-selected',on);t.classList.toggle('on',on)});
+   const hid=(WK.hidden[cat]||0);body.innerHTML='<p class="wk-note">'+esc(cat==='agent'?T.agN:T.note)+(hid?' '+esc((cat==='agent'?T.hidA:T.hidden).replace('__N__',hid)):'')+'</p><div class="wk-grid">'+WK.items[cat].map(card).join('')+'</div>';body.scrollTop=0};
+  const detail=id=>{stop();const e=WK.items[cat].find(x=>x.id===id);last=id;
+   body.innerHTML='<button type="button" class="wk-back">\u2190 '+T.back+'</button><h3>'+esc(e[K])+'</h3><p class="wk-by">'+T.by+'\uff1a'+esc(e.by.join('\u3001'))+(e.link?' <a class="wk-go" href="'+e.link+'" target="_blank" rel="noopener noreferrer">'+T.open+' \u2197</a>':'')+'</p>'+e.audio.map(a=>'<audio controls preload="none" src="'+a+'"></audio>').join('')+'<div class="wk-pages">'+e.pages.map((p,i)=>'<img src="'+p+'" alt="'+esc(e[K])+' '+(i+1)+'" loading="lazy">').join('')+'</div>';body.scrollTop=0;body.querySelector('.wk-back').focus()};
+  const show=on=>{box.hidden=!on;document.documentElement.classList.toggle('wk-lock',on);if(on){list();box.querySelector('.wk-x').focus()}else{stop();btn.focus()}};
+  btn.onclick=()=>show(true);box.querySelector('.wk-x').onclick=()=>show(false);
+  tabs.forEach(t=>t.onclick=()=>{cat=t.dataset.c;list()});
+  body.addEventListener('click',ev=>{const c=ev.target.closest('button.wk-card');if(c)detail(c.dataset.id);else if(ev.target.closest('.wk-back')){const id=last;list();const b=body.querySelector('[data-id="'+id+'"]');if(b)b.focus()}});
+  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!box.hidden){ev.stopPropagation();body.querySelector('.wk-back')?list():show(false)}},true);
  }}
 
 })();
