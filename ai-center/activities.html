@@ -20,6 +20,27 @@
     }
   }, 2000);
 </script>
+<style>
+  .poster-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:clamp(18px,2.2vw,26px); margin-top:1.6rem; }
+  .poster-grid.dh { grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+  .poster-card { background:var(--panel); border:1px solid var(--hair); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .poster-card > a.thumb { display:block; background:#fff; border-bottom:1px solid var(--hair); }
+  .poster-card > a.thumb img { display:block; width:100%; height:auto; aspect-ratio:1/1.414; object-fit:cover; object-position:top; transition:opacity .25s; }
+  .poster-card > a.thumb:hover img { opacity:.88; }
+  .poster-card .body { padding:18px 20px 20px; display:flex; flex-direction:column; gap:.45rem; flex:1; }
+  .poster-card .kicker { font-family:var(--mono); font-size:.7rem; letter-spacing:.1em; color:var(--orange); margin:0; }
+  .poster-card h4 { font-size:1.08rem; font-weight:800; color:var(--bright); margin:0; line-height:1.45; }
+  .poster-card p, .poster-card li { font-size:.86rem; line-height:1.8; color:var(--dim); margin:0; }
+  .poster-card ul { margin:0; padding-left:1.1rem; }
+  .poster-card .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:.6rem; }
+  .poster-card .links a { font-size:.8rem; padding:5px 12px; border-radius:999px; border:1px solid var(--hair2); color:var(--red); text-decoration:none; }
+  .poster-card .links a.primary { background:var(--red); color:var(--paper); border-color:var(--red); font-weight:700; }
+  .poster-card .links a:hover { border-color:var(--red); }
+  .contest-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:1.4rem; }
+  .contest-facts div { background:var(--panel); border:1px solid var(--hair); border-radius:12px; padding:14px 16px; }
+  .contest-facts b { display:block; color:var(--bright); font-size:.95rem; margin-bottom:.25rem; }
+  .contest-facts span { font-size:.84rem; line-height:1.75; color:var(--dim); }
+</style>
 </head>
 <body data-planet="activities">
 
@@ -67,6 +88,49 @@
         <div class="stat"><div class="num">82</div><div class="lbl">位 AI 課程<br>修課學生</div></div>
         <div class="stat"><div class="num">6</div><div class="lbl">國跨國研究網絡<br>（臺日韓港星中）</div></div>
       </div>
+
+      <!-- ── AI 代理人創作競賽 ── -->
+      <h3 id="ai-agent-contest" style="font-size:1.25rem; margin:3.2rem 0 0;">AI 代理人創作競賽（115 學年第一學期）</h3>
+      <p class="sec-body" style="margin-top:.8rem;">由社會學系與 AI 社會研究中心主辦，數位人文計畫與教育部高教深耕計畫經費支持。參賽者以生成式 AI 人機協作，打造自己的 <b>AI 代理人網頁</b>或 <b>LINE Chat Bot</b>，把課堂所學的社會科學理論轉化為可運作的作品。本學期分三場，各有主題與獨立獎金。</p>
+      <div class="contest-facts reveal">
+        <div><b>參賽資格</b><span>個人參賽；修習「AI 在犯罪學應用」或「AI 與社會福祉增益」課程學生，以及任何有興趣的東吳大學學生（東亞家庭場開放全校學生）</span></div>
+        <div><b>作品要求</b><span>本人與 AI 協作之原創作品，須能順利運行，並附設計思路、使用技術及挑戰或創新點說明</span></div>
+        <div><b>評分標準</b><span>創意、技術、完整性、美感、反思／問題解決，各 20 分，共 100 分；遲交者分數以六折計算</span></div>
+        <div><b>評審與獎勵</b><span>三位外校專業教師評分取平均；每場總獎金 4,000 元，錄取 20 名（金獎 500 元 × 3、銀獎 200 元 × 8、銅獎 100 元 × 9）</span></div>
+      </div>
+      <div class="poster-grid reveal">
+        <article class="poster-card">
+          <a class="thumb" href="../images/posters/contest-criminology.jpg" target="_blank" rel="noopener"><img src="../images/posters/contest-criminology.jpg" alt="主題：AI 打擊犯罪應用 —— 用 AI 守護正義！ 海報" loading="lazy" width="1200" height="1696"></a>
+          <div class="body">
+            <p class="kicker">已舉行 ・ 外雙溪場 ・ 2026-11-26（四）13:00–15:00</p>
+            <h4>主題：AI 打擊犯罪應用 —— 用 AI 守護正義！</h4>
+            <p>將生成式 AI 融入犯罪學應用，結合運算思維培養 AI 素養。</p>
+            <ul><li>成果發表：外雙溪校區 B608 教室</li><li>繳交期限：11/24（二）23:59</li><li>題目靈感：AI 法官、AI 律師、詐騙偵測、反詐 LINE Bot、深偽偵測、犯罪熱點預測、被害人支持、再犯風險評估、網路霸凌偵測、洗錢金流監測</li></ul>
+            <div class="links"><a href="../images/posters/contest-criminology.jpg" target="_blank" rel="noopener">海報大圖</a></div>
+          </div>
+        </article>
+        <article class="poster-card">
+          <a class="thumb" href="../images/posters/contest-welfare.jpg" target="_blank" rel="noopener"><img src="../images/posters/contest-welfare.jpg" alt="主題：AI × 社會福利 —— 讓 AI 溫暖每個人！ 海報" loading="lazy" width="1200" height="1696"></a>
+          <div class="body">
+            <p class="kicker">已舉行 ・ 城中場 ・ 2026-11-27（五）10:30–12:30</p>
+            <h4>主題：AI × 社會福利 —— 讓 AI 溫暖每個人！</h4>
+            <p>將生成式 AI 融入社會福利應用，結合運算思維培養 AI 素養。</p>
+            <ul><li>成果發表：城中校區 5216 教室</li><li>繳交期限：11/25（三）23:59</li><li>題目靈感：長照資源媒合、福利資格試算、獨居長者陪聊、身障無障礙導覽、兒少保護助理、社工個案摘要、新住民多語諮詢、就業媒合助理、心理健康陪伴、物資調度系統</li></ul>
+            <div class="links"><a href="../images/posters/contest-welfare.jpg" target="_blank" rel="noopener">海報大圖</a></div>
+          </div>
+        </article>
+        <article class="poster-card">
+          <a class="thumb" href="../images/posters/contest-family.jpg" target="_blank" rel="noopener"><img src="../images/posters/contest-family.jpg" alt="主題：東亞家庭與社會 —— 讓 AI 連結家人！ 海報" loading="lazy" width="1200" height="1696"></a>
+          <div class="body">
+            <p class="kicker">已舉行 ・ 東亞家庭場 ・ 2026-11-26（四）10:00–12:00</p>
+            <h4>主題：東亞家庭與社會 —— 讓 AI 連結家人！</h4>
+            <p>打造與家庭相關的 AI 代理人，探討東亞家庭與社會議題（中英雙語）。</p>
+            <ul><li>成果發表：外雙溪校區 B608 教室</li><li>繳交期限：11/24（二）23:59</li><li>題目靈感：探視權協調、共同親職溝通、重組家庭融合、跨國婚姻家庭支持、跨世代對話、家務分工、照顧者喘息、托育資源導航、家暴求助安全、東亞家庭政策比較</li></ul>
+            <div class="links"><a href="../images/posters/contest-family.jpg" target="_blank" rel="noopener">海報大圖</a></div>
+          </div>
+        </article>
+      </div>
+      <p class="note-line">比賽結果於 Tronclass 公告；獲獎者於成果發表會現場通知，通知時在場者保留獎勵。</p>
 
       <!-- ── 115 學年第一學期：AI 系列課程（與人事室合辦） ── -->
       <h3 id="ai-series" style="font-size:1.25rem; margin:3.2rem 0 0;">AI 系列課程（115 學年第一學期）</h3>
@@ -198,10 +262,12 @@
         <p>由執行長黃芳誼統籌並親自主講「AI 犯罪學實驗室」。兩天議程集結跨域講者：曾建華（AI 科技與文藝創作）、葉崇揚（Claude 網站設計）、劉維公（高中生也能做的生成式 AI 作品）、劉育成（從靈感變成一場說故事的展覽）、金凱儀（AR/VR/MR 故事現場）、NVIDIA 講師（打造可落地的 AI 產品）、陳玫蓉（Gen AI 之英語歌曲與多模態創作）。營隊五大產出：Podcast 節目、AI 網站、AI 音樂、AI 繪本與短影音廣告——以社會學觀點帶領高中生實作 AI 創作，把中心的教學能量向下延伸至高中端。</p>
       </div>
 
-      <div class="activity reveal">
-        <p class="when">籌辦中 ・ 台灣社會學會年會</p>
-        <h4>跨域論壇：「AI 就業力與社會不平等」</h4>
-        <p>AI 重構勞動市場的能力需求與高教課程地圖，本論壇把「社會不平等」設為貫穿全場的觀點，直接面對誰受惠、誰掉隊的分配問題。與會講者：金凱儀（巨量資料管理學院院長）、蘇明祥（AI 應用學程主任）、林盈翔（中國文學系）、陳玫蓉（英文學系），由黃芳誼（社會學系・中心執行長）主持與設計提問，共十道題、四條主軸。</p>
+      <div class="activity reveal" id="tsa-ai-employability">
+        <p class="when">已舉行 ・ 2026 年 11 月 ・ 台灣社會學會年會（東吳大學）</p>
+        <h4>論壇：「人社師生看過來：AI 就業力與社會不平等」</h4>
+        <p>AI 正在改變工作需要的能力，也改變大學的課程。這場論壇用十道題目討論四件事：什麼是 AI 就業力、課程怎麼改、不同科系怎麼互相學習，以及 AI 如何真正走進課堂。每一題都追問：誰受惠，誰可能被落下？</p>
+        <p>與會講者：金凱儀（巨量資料管理學院院長）、蘇明祥（AI 應用學程主任）、林盈翔（中國文學系）、陳玫蓉（英文學系）。由黃芳誼（社會學系、中心執行長）主持並設計提問，也在第 3 題與第 6 題分享社會學的看法。</p>
+        <p><a href="islands/ai-employability/" target="_blank" rel="noopener">進入論壇的「AI 代理人探索島」</a>：十座島對應十道題目，有中文與英文版。島上的代理人是 AI 角色，不是講者本人發言。</p>
       </div>
 
       <div class="activity reveal">
