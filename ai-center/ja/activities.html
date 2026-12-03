@@ -20,6 +20,27 @@
     }
   }, 2000);
 </script>
+<style>
+  .poster-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:clamp(18px,2.2vw,26px); margin-top:1.6rem; }
+  .poster-grid.dh { grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+  .poster-card { background:var(--panel); border:1px solid var(--hair); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .poster-card > a.thumb { display:block; background:#fff; border-bottom:1px solid var(--hair); }
+  .poster-card > a.thumb img { display:block; width:100%; height:auto; aspect-ratio:1/1.414; object-fit:cover; object-position:top; transition:opacity .25s; }
+  .poster-card > a.thumb:hover img { opacity:.88; }
+  .poster-card .body { padding:18px 20px 20px; display:flex; flex-direction:column; gap:.45rem; flex:1; }
+  .poster-card .kicker { font-family:var(--mono); font-size:.7rem; letter-spacing:.1em; color:var(--orange); margin:0; }
+  .poster-card h4 { font-size:1.08rem; font-weight:800; color:var(--bright); margin:0; line-height:1.45; }
+  .poster-card p, .poster-card li { font-size:.86rem; line-height:1.8; color:var(--dim); margin:0; }
+  .poster-card ul { margin:0; padding-left:1.1rem; }
+  .poster-card .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:.6rem; }
+  .poster-card .links a { font-size:.8rem; padding:5px 12px; border-radius:999px; border:1px solid var(--hair2); color:var(--red); text-decoration:none; }
+  .poster-card .links a.primary { background:var(--red); color:var(--paper); border-color:var(--red); font-weight:700; }
+  .poster-card .links a:hover { border-color:var(--red); }
+  .contest-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:1.4rem; }
+  .contest-facts div { background:var(--panel); border:1px solid var(--hair); border-radius:12px; padding:14px 16px; }
+  .contest-facts b { display:block; color:var(--bright); font-size:.95rem; margin-bottom:.25rem; }
+  .contest-facts span { font-size:.84rem; line-height:1.75; color:var(--dim); }
+</style>
 </head>
 <body data-planet="activities">
 
@@ -67,6 +88,49 @@
         <div class="stat"><div class="num">82</div><div class="lbl">AI講義の<br>履修学生</div></div>
         <div class="stat"><div class="num">6</div><div class="lbl">か国の<br>研究ネットワーク</div></div>
       </div>
+
+      <!-- ── AI 代理人創作競賽 ── -->
+      <h3 id="ai-agent-contest" style="font-size:1.25rem; margin:3.2rem 0 0;">AIエージェント創作コンテスト（2026年前期）</h3>
+      <p class="sec-body" style="margin-top:.8rem;">社会学科とAI社会研究センターの主催、デジタル・ヒューマニティーズ計画および教育部高等教育深耕計画の助成による。参加者は生成AIと協働して自分の<b>AIエージェントWebサイト</b>または<b>LINEチャットボット</b>を制作し、授業で学んだ社会科学の理論を動く作品にします。今学期は3会場で、それぞれテーマと賞金が設けられています。</p>
+      <div class="contest-facts reveal">
+        <div><b>参加資格</b><span>個人参加。「AIの犯罪学への応用」「AIと社会福祉」の履修生、および関心のある東呉大学の学生（東アジア家族の部は全学生対象）</span></div>
+        <div><b>作品要件</b><span>本人とAIの協働によるオリジナル作品で、正常に動作すること。設計の考え方、使用技術、課題や工夫の説明を添付</span></div>
+        <div><b>評価基準</b><span>創造性・技術・完成度・美しさ・振り返り／問題解決 各20点、計100点。提出遅れは6割で採点</span></div>
+        <div><b>審査と賞</b><span>学外の教員3名の平均点で順位決定。各会場の賞金総額4,000台湾元・20名入賞（金500台湾元×3、銀200台湾元×8、銅100台湾元×9）</span></div>
+      </div>
+      <div class="poster-grid reveal">
+        <article class="poster-card">
+          <a class="thumb" href="../../images/posters/contest-criminology.jpg" target="_blank" rel="noopener"><img src="../../images/posters/contest-criminology.jpg" alt="テーマ：AIで犯罪に立ち向かう —— AIで正義を守ろう！ ポスター" loading="lazy" width="1200" height="1696"></a>
+          <div class="body">
+            <p class="kicker">開催済み ・ 外双渓会場 ・ 2026-11-26（木）13:00–15:00</p>
+            <h4>テーマ：AIで犯罪に立ち向かう —— AIで正義を守ろう！</h4>
+            <p>生成AIを犯罪学に応用し、計算論的思考とともにAIリテラシーを育てます。</p>
+            <ul><li>発表会：外双渓キャンパス B608教室</li><li>提出期限：11/24（火）23:59</li><li>テーマ例：AI裁判官、AI弁護士、詐欺検知、詐欺対策LINE Bot、ディープフェイク検知、犯罪ホットスポット予測、被害者支援、再犯リスク評価、ネットいじめ検知、マネーロンダリング監視</li></ul>
+            <div class="links"><a href="../../images/posters/contest-criminology.jpg" target="_blank" rel="noopener">ポスター拡大</a></div>
+          </div>
+        </article>
+        <article class="poster-card">
+          <a class="thumb" href="../../images/posters/contest-welfare.jpg" target="_blank" rel="noopener"><img src="../../images/posters/contest-welfare.jpg" alt="テーマ：AI × 社会福祉 —— AIですべての人にぬくもりを！ ポスター" loading="lazy" width="1200" height="1696"></a>
+          <div class="body">
+            <p class="kicker">開催済み ・ 城中会場 ・ 2026-11-27（金）10:30–12:30</p>
+            <h4>テーマ：AI × 社会福祉 —— AIですべての人にぬくもりを！</h4>
+            <p>生成AIを社会福祉に応用し、計算論的思考とともにAIリテラシーを育てます。</p>
+            <ul><li>発表会：城中キャンパス 5216教室</li><li>提出期限：11/25（水）23:59</li><li>テーマ例：介護資源マッチング、福祉資格シミュレーター、独居高齢者の話し相手、バリアフリー案内、児童保護アシスタント、ケース記録要約、新住民向け多言語相談、就労マッチング、メンタルヘルス支援、物資配分システム</li></ul>
+            <div class="links"><a href="../../images/posters/contest-welfare.jpg" target="_blank" rel="noopener">ポスター拡大</a></div>
+          </div>
+        </article>
+        <article class="poster-card">
+          <a class="thumb" href="../../images/posters/contest-family.jpg" target="_blank" rel="noopener"><img src="../../images/posters/contest-family.jpg" alt="テーマ：東アジアの家族と社会 —— AIで家族をつなごう！ ポスター" loading="lazy" width="1200" height="1696"></a>
+          <div class="body">
+            <p class="kicker">開催済み ・ 東アジア家族の部 ・ 2026-11-26（木）10:00–12:00</p>
+            <h4>テーマ：東アジアの家族と社会 —— AIで家族をつなごう！</h4>
+            <p>東アジアの家族と社会の課題をテーマに、家族に関わるAIエージェントを制作します（中英二言語）。</p>
+            <ul><li>発表会：外双渓キャンパス B608教室</li><li>提出期限：11/24（火）23:59</li><li>テーマ例：面会交流の調整、共同養育、ステップファミリー、国際結婚家庭、世代間対話、家事分担、介護者のレスパイト、保育資源ナビ、DV相談の安全支援、東アジア家族政策比較</li></ul>
+            <div class="links"><a href="../../images/posters/contest-family.jpg" target="_blank" rel="noopener">ポスター拡大</a></div>
+          </div>
+        </article>
+      </div>
+      <p class="note-line">結果はTronclassで発表。受賞者は発表会の場で通知され、その場にいる方が賞を受け取れます。</p>
 
       <!-- ── 115 學年第一學期：AI 系列課程（與人事室合辦） ── -->
       <h3 id="ai-series" style="font-size:1.25rem; margin:3.2rem 0 0;">AIシリーズ講座（2026年前期）</h3>
@@ -171,6 +235,15 @@
       </div>
 
       <!-- ── 對外服務 ── -->
+      <div class="activity reveal" id="ai-for-all">
+        <p class="when">進行中 ・ 張君玫先生のプロジェクト ・ 東京展 2026-12-19〜2027-01-24</p>
+        <h4>国際プロジェクト：「AI for ALL／ALL for AI」と宣言の募集「Untranslated Dreams: Uneven Manifestos（未譯之夢：參差宣言）」</h4>
+        <p>本学科の張君玫教授が参加する国際プロジェクトです。Asia Theories Network が立ち上げ、運営しています。張教授は中心メンバー（コアパートナー）で、研究グループ「Circuits of Care」の一員でもあります。3年間にわたり、芸術・人文学・工学の人々が集まり、台湾とアジアの視点からAIを考え直します。参加者は台湾、日本、韓国、シンガポール、フィリピン、インド、米国から集まっています。</p>
+        <p><b>宣言の募集：</b>AIがすべての人の役に立つ未来を自由に想像する「宣言」を募集しています。長さや形式に制限はなく、文章、詩、画像、映像、音、ポスターなどで応募できます。張教授は宣言 “Fragments for Planetary Dream-Machines”（2026-10-09）を発表しました。AIが人間の残したデータ、植民地の歴史、環境の傷をどのように引き継いでいるのか、そして何を大切に守り、翻訳しないまま残すべきかを問いかけます。</p>
+        <p><b>展覧会：</b>台湾展「AI for All: Opening Act, Taiwan Festival 2026」は、2026年10月17日〜25日に新北市美術館と台北のVA Hubで開催されました。東京展は2026年12月19日〜2027年1月24日に東京大学駒場博物館で開催されます。カリフォルニア展は2028年冬の予定で、日程は未定です。</p>
+        <p><a href="https://www.aiforall.asia/" target="_blank" rel="noopener">プロジェクト公式サイト</a> ・ <a href="https://www.aiforall.asia/manifestos" target="_blank" rel="noopener">宣言の募集と張教授の宣言全文</a> ・ <a href="https://cdn.prod.website-files.com/6a9f65277bbbddedac6bfc7d/6af7bb31ba6ebe286f64b6ad_AI-for-ALL_Manifesto-Submission-Policies.pdf" target="_blank" rel="noopener">応募規定（PDF）</a></p>
+      </div>
+
       <div class="activity reveal">
         <p class="when">本日開催 ・ 2026-10-16（金）・ 東呉大学</p>
         <h4>講演：「デザイン心理から行動変容へ：学際研究における感性の役割」</h4>
@@ -189,10 +262,12 @@
         <p>センター長 黃芳誼が統括し、自ら「AI犯罪学ラボ」を担当。2日間のプログラムに学際的な講師陣が集います：曾建華（AI技術と文芸創作）、葉崇揚（Claudeによるウェブサイト設計）、劉維公（高校生にもできる生成AI作品）、劉育成（アイデアを物語る展覧会へ）、金凱儀（AR/VR/MRの物語空間）、NVIDIA講師（実装できるAIプロダクト）、陳玫蓉（生成AIによる英語ソングとマルチモーダル創作）。キャンプの5つの成果：ポッドキャスト、AIウェブサイト、AI音楽、AI絵本、ショート動画広告——社会学の視点で高校生をAI創作の実践へ導き、センターの教育を高校へと広げます。</p>
       </div>
 
-      <div class="activity reveal">
-        <p class="when">準備中 ・ 台湾社会学会 年次大会</p>
-        <h4>学際フォーラム：「AIエンプロイアビリティと社会的不平等」</h4>
-        <p>AIが労働市場の能力要件と高等教育のカリキュラム地図を再構成するなか、本フォーラムは「社会的不平等」を全体を貫く視点に据え、誰が恩恵を受け誰が取り残されるかという分配の問題に正面から向き合います。講師：金凱儀（ビッグデータ管理学院 学院長）、蘇明祥（AI応用プログラム主任）、林盈翔（中国文学部）、陳玫蓉（英文学部）。黃芳誼（社会学部・センター長）が司会と問いの設計を担い、全10問・4つの軸で構成。</p>
+      <div class="activity reveal" id="tsa-ai-employability">
+        <p class="when">開催済み ・ 2026年11月 ・ 台湾社会学会 年次大会（東呉大学）</p>
+        <h4>フォーラム：「AIエンプロイアビリティと社会的不平等」</h4>
+        <p>AIは仕事に必要な力も、大学の授業も変えています。このフォーラムでは10の問いを通して、AI時代に働く力とは何か、授業をどう変えるか、異なる分野がどう学び合うか、AIをどう授業に取り入れるかを話し合いました。どの問いでも、誰が恩恵を受け、誰が取り残されるのかを考えました。</p>
+        <p>講師：金凱儀（ビッグデータ管理学院 学院長）、蘇明祥（AI応用プログラム主任）、林盈翔（中国文学部）、陳玫蓉（英文学部）。黃芳誼（社会学部・センター長）が司会と問いの設計を担当し、第3問と第6問では社会学の視点から意見を述べました。</p>
+        <p><a href="../islands/ai-employability/" target="_blank" rel="noopener">フォーラムの「AIエージェント探索島」へ</a>：10の島が10の問いに対応しています（中国語・英語）。島のエージェントはAIキャラクターで、講師本人の発言ではありません。</p>
       </div>
 
       <div class="activity reveal">

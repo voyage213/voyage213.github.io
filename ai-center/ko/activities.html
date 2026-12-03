@@ -20,6 +20,27 @@
     }
   }, 2000);
 </script>
+<style>
+  .poster-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:clamp(18px,2.2vw,26px); margin-top:1.6rem; }
+  .poster-grid.dh { grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+  .poster-card { background:var(--panel); border:1px solid var(--hair); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .poster-card > a.thumb { display:block; background:#fff; border-bottom:1px solid var(--hair); }
+  .poster-card > a.thumb img { display:block; width:100%; height:auto; aspect-ratio:1/1.414; object-fit:cover; object-position:top; transition:opacity .25s; }
+  .poster-card > a.thumb:hover img { opacity:.88; }
+  .poster-card .body { padding:18px 20px 20px; display:flex; flex-direction:column; gap:.45rem; flex:1; }
+  .poster-card .kicker { font-family:var(--mono); font-size:.7rem; letter-spacing:.1em; color:var(--orange); margin:0; }
+  .poster-card h4 { font-size:1.08rem; font-weight:800; color:var(--bright); margin:0; line-height:1.45; }
+  .poster-card p, .poster-card li { font-size:.86rem; line-height:1.8; color:var(--dim); margin:0; }
+  .poster-card ul { margin:0; padding-left:1.1rem; }
+  .poster-card .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:.6rem; }
+  .poster-card .links a { font-size:.8rem; padding:5px 12px; border-radius:999px; border:1px solid var(--hair2); color:var(--red); text-decoration:none; }
+  .poster-card .links a.primary { background:var(--red); color:var(--paper); border-color:var(--red); font-weight:700; }
+  .poster-card .links a:hover { border-color:var(--red); }
+  .contest-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:1.4rem; }
+  .contest-facts div { background:var(--panel); border:1px solid var(--hair); border-radius:12px; padding:14px 16px; }
+  .contest-facts b { display:block; color:var(--bright); font-size:.95rem; margin-bottom:.25rem; }
+  .contest-facts span { font-size:.84rem; line-height:1.75; color:var(--dim); }
+</style>
 </head>
 <body data-planet="activities">
 
@@ -67,6 +88,49 @@
         <div class="stat"><div class="num">82</div><div class="lbl">AI 교과목<br>수강 학생</div></div>
         <div class="stat"><div class="num">6</div><div class="lbl">개국<br>연구 네트워크</div></div>
       </div>
+
+      <!-- ── AI 代理人創作競賽 ── -->
+      <h3 id="ai-agent-contest" style="font-size:1.25rem; margin:3.2rem 0 0;">AI 에이전트 창작 공모전(2026년 1학기)</h3>
+      <p class="sec-body" style="margin-top:.8rem;">사회학과와 AI 사회연구센터가 주최하고 디지털 인문학 사업 및 교육부 고등교육 심화 사업의 지원을 받습니다. 참가자는 생성형 AI와 협업해 자신만의 <b>AI 에이전트 웹사이트</b> 또는 <b>LINE 챗봇</b>을 만들어, 수업에서 배운 사회과학 이론을 실제로 작동하는 작품으로 구현합니다. 이번 학기는 세 개 부문으로 진행되며 부문별로 주제와 상금이 따로 있습니다.</p>
+      <div class="contest-facts reveal">
+        <div><b>참가 자격</b><span>개인 참가. 「AI의 범죄학 응용」 또는 「AI와 사회복지」 수강생 및 관심 있는 둥우대학교 학생(동아시아 가족 부문은 전교생 대상)</span></div>
+        <div><b>작품 요건</b><span>본인과 AI의 협업으로 만든 창작물로 원활히 작동해야 하며, 설계 의도·사용 기술·어려움이나 혁신점 설명을 첨부</span></div>
+        <div><b>평가 기준</b><span>창의성·기술·완성도·심미성·성찰/문제 해결 각 20점, 총 100점. 지각 제출은 60%로 환산</span></div>
+        <div><b>심사와 시상</b><span>외부 대학 교수 3인의 평균 점수로 순위 결정. 부문별 총상금 4,000대만달러, 20명 선정(금 500대만달러×3, 은 200×8, 동 100×9)</span></div>
+      </div>
+      <div class="poster-grid reveal">
+        <article class="poster-card">
+          <a class="thumb" href="../../images/posters/contest-criminology.jpg" target="_blank" rel="noopener"><img src="../../images/posters/contest-criminology.jpg" alt="주제: AI로 범죄에 맞서기 —— AI로 정의를 지키자! 포스터" loading="lazy" width="1200" height="1696"></a>
+          <div class="body">
+            <p class="kicker">종료 ・ 와이솽시 부문 ・ 2026-11-26(목) 13:00–15:00</p>
+            <h4>주제: AI로 범죄에 맞서기 —— AI로 정의를 지키자!</h4>
+            <p>생성형 AI를 범죄학에 응용하고 컴퓨팅 사고와 함께 AI 리터러시를 기릅니다.</p>
+            <ul><li>발표회: 와이솽시 캠퍼스 B608 강의실</li><li>제출 마감: 11/24(화) 23:59</li><li>주제 예시: AI 판사, AI 변호사, 사기 탐지, 사기 방지 LINE 봇, 딥페이크 탐지, 범죄 핫스폿 예측, 피해자 지원, 재범 위험 평가, 사이버 괴롭힘 탐지, 자금세탁 감시</li></ul>
+            <div class="links"><a href="../../images/posters/contest-criminology.jpg" target="_blank" rel="noopener">포스터 크게 보기</a></div>
+          </div>
+        </article>
+        <article class="poster-card">
+          <a class="thumb" href="../../images/posters/contest-welfare.jpg" target="_blank" rel="noopener"><img src="../../images/posters/contest-welfare.jpg" alt="주제: AI × 사회복지 —— AI로 모두에게 따뜻함을! 포스터" loading="lazy" width="1200" height="1696"></a>
+          <div class="body">
+            <p class="kicker">종료 ・ 청중 부문 ・ 2026-11-27(금) 10:30–12:30</p>
+            <h4>주제: AI × 사회복지 —— AI로 모두에게 따뜻함을!</h4>
+            <p>생성형 AI를 사회복지에 응용하고 컴퓨팅 사고와 함께 AI 리터러시를 기릅니다.</p>
+            <ul><li>발표회: 청중 캠퍼스 5216 강의실</li><li>제출 마감: 11/25(수) 23:59</li><li>주제 예시: 장기요양 자원 매칭, 복지 자격 계산기, 독거노인 말벗, 장애인 접근성 안내, 아동 보호 도우미, 사례 요약, 이주민 다국어 상담, 취업 매칭, 정신건강 지원, 물자 배분 시스템</li></ul>
+            <div class="links"><a href="../../images/posters/contest-welfare.jpg" target="_blank" rel="noopener">포스터 크게 보기</a></div>
+          </div>
+        </article>
+        <article class="poster-card">
+          <a class="thumb" href="../../images/posters/contest-family.jpg" target="_blank" rel="noopener"><img src="../../images/posters/contest-family.jpg" alt="주제: 동아시아 가족과 사회 —— AI로 가족을 잇자! 포스터" loading="lazy" width="1200" height="1696"></a>
+          <div class="body">
+            <p class="kicker">종료 ・ 동아시아 가족 부문 ・ 2026-11-26(목) 10:00–12:00</p>
+            <h4>주제: 동아시아 가족과 사회 —— AI로 가족을 잇자!</h4>
+            <p>동아시아 가족과 사회 문제를 다루는 가족 관련 AI 에이전트를 만듭니다(중·영 이중 언어).</p>
+            <ul><li>발표회: 와이솽시 캠퍼스 B608 강의실</li><li>제출 마감: 11/24(화) 23:59</li><li>주제 예시: 면접교섭 조정, 공동 양육, 재혼 가정 통합, 국제결혼 가정 지원, 세대 간 대화, 가사 분담, 돌봄자 휴식, 보육 자원 안내, 가정폭력 안전 지원, 동아시아 가족정책 비교</li></ul>
+            <div class="links"><a href="../../images/posters/contest-family.jpg" target="_blank" rel="noopener">포스터 크게 보기</a></div>
+          </div>
+        </article>
+      </div>
+      <p class="note-line">결과는 Tronclass에 공지되며, 수상자는 발표회 현장에서 발표되고 그 자리에 있어야 상을 받을 수 있습니다.</p>
 
       <!-- ── 115 學年第一學期：AI 系列課程（與人事室合辦） ── -->
       <h3 id="ai-series" style="font-size:1.25rem; margin:3.2rem 0 0;">AI 시리즈 강좌(2026년 1학기)</h3>
@@ -171,6 +235,15 @@
       </div>
 
       <!-- ── 對外服務 ── -->
+      <div class="activity reveal" id="ai-for-all">
+        <p class="when">진행 중 ・ 張君玫 교수의 프로젝트 ・ 도쿄 전시 2026-12-19 ~ 2027-01-24</p>
+        <h4>국제 프로젝트: 「AI for ALL / ALL for AI」와 선언문 공모 「Untranslated Dreams: Uneven Manifestos(未譯之夢：參差宣言)」</h4>
+        <p>우리 학과 張君玫 교수가 참여하는 국제 프로젝트입니다. Asia Theories Network가 시작하고 총괄합니다. 張 교수는 핵심 파트너이며 연구 그룹 「Circuits of Care」의 구성원입니다. 3년 동안 예술, 인문학, 공학 분야의 사람들이 모여 대만과 아시아의 시각에서 AI를 다시 생각합니다. 참가자는 대만, 일본, 한국, 싱가포르, 필리핀, 인도, 미국에서 모였습니다.</p>
+        <p><b>선언문 공모:</b> AI가 모두를 위해 쓰이는 미래를 자유롭게 상상하는 선언문을 모집합니다. 길이와 형식에 제한이 없으며 글, 시, 이미지, 영상, 소리, 포스터 등으로 참여할 수 있습니다. 張 교수는 선언문 “Fragments for Planetary Dream-Machines”(2026-10-09)를 발표했습니다. AI가 인간이 남긴 데이터, 식민지 역사, 환경의 상처를 어떻게 담고 있는지, 그리고 무엇을 돌보고 번역하지 않은 채 남겨 두어야 하는지 묻습니다.</p>
+        <p><b>전시:</b> 대만 전시 「AI for All: Opening Act, Taiwan Festival 2026」은 2026년 10월 17일~25일 신베이시립미술관과 타이베이 VA Hub에서 열렸습니다. 도쿄 전시는 2026년 12월 19일~2027년 1월 24일 도쿄대학 고마바 박물관에서 열립니다. 캘리포니아 전시는 2028년 겨울로 예정되어 있으며 날짜는 미정입니다.</p>
+        <p><a href="https://www.aiforall.asia/" target="_blank" rel="noopener">프로젝트 웹사이트</a> ・ <a href="https://www.aiforall.asia/manifestos" target="_blank" rel="noopener">선언문 공모와 張 교수의 선언문 전문</a> ・ <a href="https://cdn.prod.website-files.com/6a9f65277bbbddedac6bfc7d/6af7bb31ba6ebe286f64b6ad_AI-for-ALL_Manifesto-Submission-Policies.pdf" target="_blank" rel="noopener">응모 규정(PDF)</a></p>
+      </div>
+
       <div class="activity reveal">
         <p class="when">오늘 개최 ・ 2026-10-16(금) ・ 둥우대학교</p>
         <h4>특별 강연: 「디자인 심리에서 행동 변화로: 학제 연구에서 감성의 역할」</h4>
@@ -189,10 +262,12 @@
         <p>센터장 黃芳誼가 총괄하고 직접 「AI 범죄학 랩」을 담당. 이틀 일정에 학제 연사들이 모입니다: 曾建華(AI 기술과 문예 창작), 葉崇揚(Claude 웹사이트 설계), 劉維公(고교생도 만들 수 있는 생성형 AI 작품), 劉育成(아이디어를 이야기하는 전시로), 金凱儀(AR/VR/MR 이야기 공간), NVIDIA 강사(구현 가능한 AI 제품), 陳玫蓉(생성형 AI로 만드는 영어 노래와 멀티모달 창작). 캠프의 다섯 가지 성과: 팟캐스트, AI 웹사이트, AI 음악, AI 그림책, 숏폼 영상 광고——사회학의 관점으로 고교생을 AI 창작 실습으로 이끌어 센터의 교육을 고교로 넓힙니다.</p>
       </div>
 
-      <div class="activity reveal">
-        <p class="when">준비 중 ・ 대만 사회학회 연차대회</p>
-        <h4>학제 포럼: 「AI 고용역량과 사회 불평등」</h4>
-        <p>AI가 노동시장의 역량 수요와 고등교육 커리큘럼 지도를 재구성하는 가운데, 본 포럼은 「사회 불평등」을 전체를 관통하는 관점으로 삼아 누가 혜택을 받고 누가 뒤처지는가라는 분배 문제에 정면으로 마주합니다. 연사: 金凱儀(빅데이터관리대학 학장), 蘇明祥(AI 응용 프로그램 주임), 林盈翔(중국문학과), 陳玫蓉(영문학과). 黃芳誼(사회학과・센터장)가 사회와 질문 설계를 맡아 총 10개 문항·4개 축으로 구성.</p>
+      <div class="activity reveal" id="tsa-ai-employability">
+        <p class="when">종료 ・ 2026년 11월 ・ 대만 사회학회 연차대회(둥우대학교)</p>
+        <h4>포럼: 「AI 고용역량과 사회 불평등」</h4>
+        <p>AI는 일자리에 필요한 능력과 대학 수업을 모두 바꾸고 있습니다. 이 포럼은 열 가지 질문을 통해 AI 시대의 취업 역량이란 무엇인지, 수업을 어떻게 바꿀지, 서로 다른 전공이 어떻게 함께 배울지, AI를 어떻게 수업에 적용할지 논의했습니다. 모든 질문에서 누가 혜택을 받고 누가 뒤처질 수 있는지도 함께 물었습니다.</p>
+        <p>연사: 金凱儀(빅데이터관리대학 학장), 蘇明祥(AI 응용 프로그램 주임), 林盈翔(중국문학과), 陳玫蓉(영문학과). 黃芳誼(사회학과・센터장)가 사회와 질문 설계를 맡았으며, 3번과 6번 질문에서는 사회학의 시각을 나누었습니다.</p>
+        <p><a href="../islands/ai-employability/" target="_blank" rel="noopener">포럼의 「AI 에이전트 탐험섬」 방문하기</a>: 열 개의 섬이 열 가지 질문과 연결됩니다(중국어·영어). 섬의 에이전트는 AI 캐릭터이며 실제 연사의 발언이 아닙니다.</p>
       </div>
 
       <div class="activity reveal">
