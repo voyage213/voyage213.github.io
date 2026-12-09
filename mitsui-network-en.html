@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitsui Family Business Network</title>
+<style>
+:root{--ink:#1B2A41;--grey:#5B6475;--line:#D5DAE1;--bg:#F6F7F9;--fam:#A23B2A;--mgr:#2B4C8C;--firm:#2F6F5E;--succ:#7A8494;--rule:#B07A1E}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff}
+header{padding:22px 28px 10px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:26px;line-height:1.25}
+.sub{margin:4px 0 0;color:var(--grey);font-size:15px;max-width:820px}
+.langs button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 14px;border-radius:20px;cursor:pointer;margin-left:4px}
+.langs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 22px;padding:6px 28px 10px;font-size:13px;color:var(--grey);align-items:center}
+.bar .k{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.sq{width:14px;height:10px;border-radius:3px;display:inline-block}
+.bar label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.ln{display:inline-block;width:26px;height:0;border-top:2px solid}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;border-top:1px solid var(--line)}
+#wrap{position:relative;overflow:auto;background:var(--bg)}
+svg{display:block;user-select:none}
+.node{cursor:grab}
+.node text{pointer-events:none;font-size:13px;font-weight:600}
+.node .yr{font-size:10.5px;font-weight:400;fill:var(--grey)}
+.edge{fill:none;stroke-width:1.6;opacity:.75}
+.elab{font-size:10.5px;fill:var(--grey);pointer-events:none}
+.dim{opacity:.12}
+aside{border-left:1px solid var(--line);padding:18px 20px;overflow:auto;max-height:calc(100vh - 150px)}
+aside .ph{margin:0 0 12px}aside .ph img{width:150px;height:190px;object-fit:cover;object-position:top;border-radius:10px;display:block;background:#EEF1F4}aside .ph figcaption{font-size:11.5px;color:#5B6475;margin-top:4px}aside .ph a{color:#5B6475}
+aside h2{margin:0 0 2px;font-size:20px}
+aside .meta{color:var(--grey);font-size:13px;margin-bottom:10px}
+aside p{font-size:14.5px;line-height:1.6;margin:0 0 12px}
+aside h3{font-size:13px;color:var(--grey);margin:16px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+aside ul{padding-left:18px;margin:0;font-size:14px;line-height:1.7}
+aside li a{color:var(--ink);cursor:pointer;text-decoration:underline dotted}
+.tag{display:inline-block;font-size:12px;color:#fff;border-radius:10px;padding:1px 9px;margin-bottom:8px}
+section.note{padding:20px 28px 34px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:28px}
+section.note h3{margin:0 0 8px;font-size:16px}
+section.note p,section.note li{font-size:14px;line-height:1.7;color:#2c3747}
+@media (max-width:900px){main{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line);max-height:none}section.note{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="t"></h1><p class="sub" id="st"></p></div>
+  <div class="langs"><button data-l="en">English</button><button data-l="zh">中文</button><button data-l="ko">한국어</button></div>
+</header>
+<div class="bar" id="legend"></div>
+<main>
+  <div id="wrap"><svg id="g" xmlns:xlink="http://www.w3.org/1999/xlink"></svg></div>
+  <aside id="panel"></aside>
+</main>
+<section class="note">
+  <div><h3 id="ah"></h3><p id="ap"></p></div>
+  <div><h3 id="sh"></h3><ul id="src"></ul></div>
+</section>
+<script>
+const UI={
+ en:{t:"The Mitsui Family Business Network, 1673–2016",st:"Family heads, hired managers (bantō) and the firms they controlled. Drag nodes, hover to highlight, click for details. Horizontal position follows time.",
+  types:{fam:"Mitsui family",mgr:"Non-family manager",firm:"Mitsui firm",succ:"Successor / postwar",rule:"Rule / event"},
+  edges:{kin:"Kinship",lead:"Led / managed",own:"Owned / controlled",line:"Became / sold to",rule:"Made / ended"},
+  hint:"Click a node to see who or what it is.",links:"Connections",ah:"How the family shaped the firm",
+  ap:"The Mitsui house kept ownership inside the family for almost three centuries. A written family code (1722) and a family constitution (1900) made the eleven Mitsui houses joint owners who could not divide or sell their shares, while the head of the main house chaired the family council. Day-to-day management was left to hired bantō such as Minomura, Nakamigawa, Masuda, Dan and Ikeda, who built the bank, the trading company, the mines and the Shibaura works (today Toshiba). Control ran through one holding company, Mitsui Gōmei, so the family could steer dozens of firms with a single stake. That design ended in 1946, when the occupation dissolved the zaibatsu and the family sold its shares. Mitsui firms survived as an alliance held together by cross-shareholdings and the presidents' club Nimokukai, not by family ownership.",
+  sh:"Sources and notes",credit:"Photo: Wikimedia Commons (public domain)",heads:"Head of the main house",
+  src:["Mitsui Public Relations Committee, “History of Mitsui” (mitsuipr.com)","Toshiba Corporation, corporate history (global.toshiba)","Sumitomo Mitsui Banking Corporation, corporate history","Morikawa Hidemasa, Zaibatsu: The Rise and Fall of Family Enterprise Groups in Japan (University of Tokyo Press, 1992)","Generations between Takahira and Takayoshi are condensed; the dashed line marks several generations.","Portraits: Wikimedia Commons, public domain. No portrait of Takahira is known, so his node shows his name."]},
+ zh:{t:"三井家族企業網絡（1673–2016）",st:"家族家長、受雇經理人（番頭）與他們掌管的企業。可拖曳節點、滑過高亮、點選看說明；橫軸代表時間。",
+  types:{fam:"三井家族",mgr:"非家族經理人",firm:"三井企業",succ:"後繼／戰後",rule:"家規／事件"},
+  edges:{kin:"親屬",lead:"領導／經營",own:"持有／控制",line:"演變為／售予",rule:"制定／終結"},
+  hint:"點選節點，查看人物或企業說明。",links:"關聯",ah:"家族如何影響企業",
+  ap:"三井家把所有權留在家族內將近三百年。1722年的《宗竺遺書》與1900年的〈家憲〉規定三井十一家共同持有家產，不得分割或出售，由本家家長主持同族會。日常經營則交給受雇的番頭，例如三野村利左衛門、中上川彥次郎、益田孝、團琢磨與池田成彬，他們建立了銀行、商社、礦山與芝浦製作所（今東芝）。控制權集中在一家控股公司「三井合名」，家族因此能以一筆股權指揮數十家企業。這套設計在1946年結束：盟軍總部解散財閥，家族出售持股。此後三井各社靠交叉持股與社長會「二木會」維繫，而不再靠家族所有權。",
+  sh:"資料來源與說明",credit:"照片：Wikimedia Commons（公有領域）",heads:"本家家長",
+  src:["三井廣報委員會〈三井の歴史〉（mitsuipr.com）","東芝〈沿革〉（global.toshiba）","三井住友銀行〈沿革〉","森川英正《財閥：日本家族企業集團的興衰》（東京大學出版會，1992，英文版）","三井高平至三井高福之間的世代予以省略，虛線代表跨越數代。","人物照片取自 Wikimedia Commons，屬公有領域；三井高平無傳世肖像，以姓名代替。"]},
+ ko:{t:"미쓰이 가문 기업 네트워크(1673–2016)",st:"가문 가장, 고용 경영인(반토), 그리고 그들이 지배한 기업. 노드를 끌어 옮기고, 마우스를 올려 강조하고, 클릭해 설명을 보세요. 가로축은 시간입니다.",
+  types:{fam:"미쓰이 가문",mgr:"비가족 경영인",firm:"미쓰이 기업",succ:"후신 / 전후",rule:"가규 / 사건"},
+  edges:{kin:"친족",lead:"이끎 / 경영",own:"소유 / 지배",line:"변화 / 매각",rule:"제정 / 종결"},
+  hint:"노드를 클릭하면 인물이나 기업 설명이 나옵니다.",links:"연결",ah:"가문은 기업을 어떻게 움직였나",
+  ap:"미쓰이가는 약 300년 동안 소유권을 가문 안에 두었다. 1722년의 「소치쿠 유서」와 1900년의 「가헌」은 미쓰이 11가가 가산을 공동 소유하고 분할・매각할 수 없도록 했고, 본가 가장이 동족회를 이끌었다. 일상 경영은 미노무라 리자에몬, 나카미가와 히코지로, 마스다 다카시, 단 다쿠마, 이케다 시게아키 같은 고용 반토에게 맡겼고, 이들이 은행・상사・광산・시바우라제작소(현 도시바)를 키웠다. 지배권은 지주회사 미쓰이합명에 집중되어 가문은 하나의 지분으로 수십 개 기업을 움직일 수 있었다. 이 구조는 1946년 점령군의 자이바쓰 해체로 끝났고 가문은 지분을 매각했다. 이후 미쓰이 각사는 가족 소유가 아니라 상호출자와 사장회 니모쿠카이로 연결되어 있다.",
+  sh:"자료 출처와 설명",credit:"사진: Wikimedia Commons(퍼블릭 도메인)",heads:"본가 가장",
+  src:["미쓰이 홍보위원회 「미쓰이의 역사」(mitsuipr.com)","도시바 「연혁」(global.toshiba)","미쓰이스미토모은행 「연혁」","모리카와 히데마사, 『Zaibatsu: The Rise and Fall of Family Enterprise Groups in Japan』(도쿄대학출판회, 1992)","미쓰이 다카히라와 다카요시 사이의 세대는 생략했으며, 점선은 여러 세대를 뜻합니다.","인물 사진은 Wikimedia Commons의 퍼블릭 도메인 자료입니다. 다카히라는 전해지는 초상이 없어 이름으로 표시했습니다."]}
+};
+const COLOR={fam:"#A23B2A",mgr:"#2B4C8C",firm:"#2F6F5E",succ:"#7A8494",rule:"#B07A1E"};
+const LAYER={rule:0,fam:1,mgr:2,firm:3,succ:4};
+// n: id,type,year,yrs,name{en,zh,ko},role{..},desc{..}
+const N=[
+{id:"takatoshi",type:"fam",year:1673,yrs:"1622–1694",name:{en:"Mitsui Takatoshi",zh:"三井高利",ko:"미쓰이 다카토시"},role:{en:"Founder",zh:"創業者",ko:"창업자"},
+ desc:{en:"Merchant from Matsusaka who opened the Echigoya draper in Edo in 1673 with the then-novel policy of fixed prices paid in cash, and an exchange house ten years later.",zh:"伊勢松阪商人，1673年在江戶開設越後屋吳服店，首創「現金交易、不二價」，十年後再開兩替店（匯兌）。",ko:"마쓰사카 출신 상인. 1673년 에도에 에치고야 포목점을 열어 ‘현금 정가 판매’를 도입했고, 10년 뒤 환전상을 열었다."}},
+{id:"takahira",type:"fam",year:1722,yrs:"1653–1737",name:{en:"Mitsui Takahira",zh:"三井高平",ko:"미쓰이 다카히라"},role:{en:"Eldest son, 2nd head",zh:"長子、第二代家長",ko:"장남, 2대 가장"},
+ desc:{en:"Wrote the family code Sōchiku Isho (1722), which bound the Mitsui houses to hold the business jointly under the main house.",zh:"撰寫家訓《宗竺遺書》（1722），規定三井各家在本家統領下共同持有家業。",ko:"가훈 「소치쿠 유서」(1722)를 지어 미쓰이 각 가가 본가 아래에서 가업을 공동 소유하도록 했다."}},
+{id:"takayoshi",type:"fam",year:1872,yrs:"1808–1885",name:{en:"Mitsui Takayoshi",zh:"三井高福",ko:"미쓰이 다카요시"},role:{en:"Head during the Meiji Restoration",zh:"明治維新時期家長",ko:"메이지유신기 가장"},
+ desc:{en:"Head of the main house who carried Mitsui through the fall of the shogunate and served as head of Mitsui Bank when it opened in 1876.",zh:"帶領三井度過幕府垮台的本家家長，1876年三井銀行開業時任總長。",ko:"막부 붕괴기를 넘긴 본가 가장. 1876년 미쓰이은행 개업 때 총장을 맡았다."}},
+{id:"takamine",type:"fam",year:1909,yrs:"1857–1948",name:{en:"Mitsui Takamine",zh:"三井高棟",ko:"미쓰이 다카미네"},role:{en:"10th head; president of Mitsui Gōmei",zh:"第十代家長、三井合名社長",ko:"10대 가장, 미쓰이합명 사장"},
+ desc:{en:"Son of Takayoshi. Issued the family constitution of 1900 and headed Mitsui Gōmei, the family holding company, from 1909 to 1933.",zh:"三井高福之子。1900年頒布〈家憲〉，1909至1933年任家族控股公司三井合名社長。",ko:"다카요시의 아들. 1900년 가헌을 반포했고 1909–1933년 가족 지주회사 미쓰이합명 사장을 지냈다."}},
+{id:"takakimi",type:"fam",year:1934,yrs:"1895–1992",name:{en:"Mitsui Takakimi",zh:"三井高公",ko:"미쓰이 다카키미"},role:{en:"11th and last head",zh:"第十一代、末代家長",ko:"11대, 마지막 가장"},
+ desc:{en:"Son of Takamine. Led Mitsui Gōmei from 1933 and gave up the family's shares when the zaibatsu were dissolved after 1945.",zh:"三井高棟之子。1933年起領導三井合名，戰後財閥解體時交出家族持股。",ko:"다카미네의 아들. 1933년부터 미쓰이합명을 이끌었고 전후 자이바쓰 해체로 가문 지분을 내놓았다."}},
+{id:"minomura",type:"mgr",year:1868,yrs:"1821–1877",name:{en:"Minomura Rizaemon",zh:"三野村利左衛門",ko:"미노무라 리자에몬"},role:{en:"Bantō of the Restoration",zh:"維新時期番頭",ko:"유신기 반토"},
+ desc:{en:"Hired manager who kept Mitsui on the side of the new Meiji government and organised the founding of Mitsui Bank and Mitsui & Co.",zh:"受雇番頭，使三井站在明治新政府一方，主導三井銀行與三井物產的成立。",ko:"고용 반토. 미쓰이를 메이지 신정부 편에 세우고 미쓰이은행・미쓰이물산 설립을 주도했다."}},
+{id:"masuda",type:"mgr",year:1880,yrs:"1848–1938",name:{en:"Masuda Takashi",zh:"益田孝",ko:"마스다 다카시"},role:{en:"First president of Mitsui & Co.",zh:"三井物產首任社長",ko:"미쓰이물산 초대 사장"},
+ desc:{en:"Built Mitsui & Co. into Japan's leading trading company and later advised the family on group strategy.",zh:"把三井物產打造成日本最大的綜合商社，之後擔任家族的集團戰略顧問。",ko:"미쓰이물산을 일본 최대 종합상사로 키웠고 이후 가문의 그룹 전략을 자문했다."}},
+{id:"nakamigawa",type:"mgr",year:1891,yrs:"1854–1901",name:{en:"Nakamigawa Hikojirō",zh:"中上川彥次郎",ko:"나카미가와 히코지로"},role:{en:"Reformer of Mitsui Bank",zh:"三井銀行改革者",ko:"미쓰이은행 개혁자"},
+ desc:{en:"Nephew of Fukuzawa Yukichi. From 1891 he cleaned up the bank's political loans and moved Mitsui into industry, taking over the Shibaura works and Oji Paper.",zh:"福澤諭吉的外甥。1891年起整頓銀行的政治性放款，帶領三井轉向工業，接手芝浦製作所與王子製紙。",ko:"후쿠자와 유키치의 조카. 1891년부터 은행의 정치성 대출을 정리하고 시바우라제작소・오지제지를 인수하며 공업으로 진출했다."}},
+{id:"dan",type:"mgr",year:1914,yrs:"1858–1932",name:{en:"Dan Takuma",zh:"團琢磨",ko:"단 다쿠마"},role:{en:"Chief director of Mitsui Gōmei",zh:"三井合名理事長",ko:"미쓰이합명 이사장"},
+ desc:{en:"MIT-trained mining engineer who ran the Miike coal mine, then the whole group from 1914. Assassinated in 1932 amid anger at zaibatsu wealth.",zh:"麻省理工學院出身的礦業工程師，經營三池煤礦，1914年起統領全集團。1932年在反財閥情緒中遭暗殺。",ko:"MIT 출신 광산 기술자. 미이케 탄광을 경영했고 1914년부터 그룹 전체를 이끌었다. 1932년 반자이바쓰 정서 속에 암살되었다."}},
+{id:"ikeda",type:"mgr",year:1933,yrs:"1867–1950",name:{en:"Ikeda Shigeaki",zh:"池田成彬",ko:"이케다 시게아키"},role:{en:"Mitsui Bank; executive of Mitsui Gōmei",zh:"三井銀行、三井合名常務理事",ko:"미쓰이은행, 미쓰이합명 상무이사"},
+ desc:{en:"After Dan's murder he softened Mitsui's image, moved family members out of executive posts and gave to charity; later governor of the Bank of Japan and finance minister.",zh:"團琢磨遇刺後改善三井形象，讓家族成員退出經營職位並捐款公益；後任日本銀行總裁與大藏大臣。",ko:"단 다쿠마 암살 후 미쓰이의 이미지를 바꾸고 가족을 경영직에서 물러나게 했으며 기부를 늘렸다. 이후 일본은행 총재・대장대신."}},
+{id:"echigoya",type:"firm",year:1673,yrs:"1673",name:{en:"Echigoya draper",zh:"越後屋吳服店",ko:"에치고야 포목점"},role:{en:"Retail, Edo",zh:"江戶零售",ko:"에도 소매점"},desc:{en:"The original family shop; reorganised as Mitsukoshi in 1904.",zh:"家族發跡的店鋪，1904年改組為三越。",ko:"가문의 출발점. 1904년 미쓰코시로 재편."}},
+{id:"ryogae",type:"firm",year:1690,yrs:"1683",name:{en:"Mitsui exchange house",zh:"三井兩替店",ko:"미쓰이 환전상"},role:{en:"Money exchange",zh:"匯兌",ko:"환전・송금"},desc:{en:"Exchange and remittance business that handled shogunate funds; the root of Mitsui Bank.",zh:"經營匯兌與匯款，經手幕府公款，是三井銀行的源頭。",ko:"환전・송금을 맡고 막부 공금을 취급했다. 미쓰이은행의 뿌리."}},
+{id:"bank",type:"firm",year:1876,yrs:"1876",name:{en:"Mitsui Bank",zh:"三井銀行",ko:"미쓰이은행"},role:{en:"Banking",zh:"銀行業",ko:"은행업"},desc:{en:"Japan's first private commercial bank (1876). Through mergers it became Sakura Bank and, in 2001, Sumitomo Mitsui Banking Corporation.",zh:"日本第一家民營商業銀行（1876）。經多次合併成為櫻花銀行，2001年成為三井住友銀行。",ko:"일본 최초의 민간 상업은행(1876). 합병을 거쳐 사쿠라은행, 2001년 미쓰이스미토모은행이 되었다."}},
+{id:"bussan",type:"firm",year:1882,yrs:"1876",name:{en:"Mitsui & Co.",zh:"三井物產",ko:"미쓰이물산"},role:{en:"Trading company",zh:"綜合商社",ko:"종합상사"},desc:{en:"General trading company founded in 1876; dissolved in 1947 and re-formed in 1959.",zh:"1876年成立的綜合商社；1947年被解散，1959年重新合併成立。",ko:"1876년 설립된 종합상사. 1947년 해산, 1959년 재통합."}},
+{id:"mining",type:"firm",year:1892,yrs:"1892",name:{en:"Mitsui Mining",zh:"三井礦山",ko:"미쓰이광산"},role:{en:"Coal (Miike mine)",zh:"煤礦（三池）",ko:"석탄(미이케 탄광)"},desc:{en:"Built on the Miike coal mine, bought from the state in 1889; the group's main cash generator before 1945.",zh:"以1889年向政府購得的三池煤礦為核心，是戰前集團主要的獲利來源。",ko:"1889년 정부에서 사들인 미이케 탄광이 중심. 1945년 이전 그룹의 주요 수익원."}},
+{id:"shibaura",type:"firm",year:1897,yrs:"1893",name:{en:"Shibaura Works",zh:"芝浦製作所",ko:"시바우라제작소"},role:{en:"Electrical machinery",zh:"電氣機械",ko:"전기기계"},desc:{en:"Heavy electrical maker taken over by Mitsui in 1893; merged with Tokyo Electric in 1939 to form Tokyo Shibaura Electric (Toshiba).",zh:"1893年由三井接手的重電廠，1939年與東京電氣合併為東京芝浦電氣（東芝）。",ko:"1893년 미쓰이가 인수한 중전기 회사. 1939년 도쿄전기와 합병해 도쿄시바우라전기(도시바)가 되었다."}},
+{id:"oji",type:"firm",year:1903,yrs:"1890s",name:{en:"Oji Paper",zh:"王子製紙",ko:"오지제지"},role:{en:"Paper",zh:"造紙",ko:"제지"},desc:{en:"Paper maker brought under Mitsui control during Nakamigawa's industrial drive.",zh:"中上川工業化路線下納入三井控制的造紙公司。",ko:"나카미가와의 공업화 노선 아래 미쓰이 지배로 들어온 제지회사."}},
+{id:"gomei",type:"firm",year:1909,yrs:"1909–1946",name:{en:"Mitsui Gōmei",zh:"三井合名會社",ko:"미쓰이합명회사"},role:{en:"Family holding company",zh:"家族控股公司",ko:"가족 지주회사"},desc:{en:"Partnership owned by the eleven Mitsui houses that held the shares of the bank, the trading company, the mines and other firms.",zh:"由三井十一家出資的合名公司，持有銀行、物產、礦山等企業股份。",ko:"미쓰이 11가가 출자한 합명회사로, 은행・물산・광산 등의 지분을 보유했다."}},
+{id:"fudosan",type:"firm",year:1941,yrs:"1941",name:{en:"Mitsui Fudosan",zh:"三井不動產",ko:"미쓰이부동산"},role:{en:"Real estate",zh:"不動產",ko:"부동산"},desc:{en:"Spun off from Mitsui Gōmei's real estate department in 1941.",zh:"1941年由三井合名的不動產部門分出。",ko:"1941년 미쓰이합명 부동산 부문에서 분리."}},
+{id:"mitsukoshi",type:"succ",year:1904,yrs:"1904",name:{en:"Mitsukoshi",zh:"三越",ko:"미쓰코시"},role:{en:"Department store",zh:"百貨公司",ko:"백화점"},desc:{en:"Echigoya reborn as a Western-style department store; separated from the Mitsui family business in 1904.",zh:"越後屋轉型為西式百貨公司，1904年自三井家業分出。",ko:"에치고야가 서양식 백화점으로 거듭난 것. 1904년 미쓰이 가업에서 분리."}},
+{id:"toshiba",type:"succ",year:1939,yrs:"1939",name:{en:"Toshiba",zh:"東芝",ko:"도시바"},role:{en:"Electrical & electronics",zh:"電機電子",ko:"전기・전자"},desc:{en:"Formed in 1939 as Tokyo Shibaura Electric; renamed Toshiba in 1984; taken private in 2023.",zh:"1939年成立東京芝浦電氣，1984年改名東芝，2023年下市私有化。",ko:"1939년 도쿄시바우라전기로 출범, 1984년 도시바로 개명, 2023년 상장폐지."}},
+{id:"smbc",type:"succ",year:2001,yrs:"2001",name:{en:"SMBC",zh:"三井住友銀行",ko:"미쓰이스미토모은행"},role:{en:"Banking",zh:"銀行業",ko:"은행업"},desc:{en:"Formed in 2001 by the merger of Sakura Bank (the old Mitsui Bank) and Sumitomo Bank.",zh:"2001年由櫻花銀行（原三井銀行）與住友銀行合併而成。",ko:"2001년 사쿠라은행(옛 미쓰이은행)과 스미토모은행의 합병으로 출범."}},
+{id:"midea",type:"succ",year:2016,yrs:"2016",name:{en:"Midea (China)",zh:"美的集團（中國）",ko:"메이디(중국)"},role:{en:"Bought Toshiba's appliance arm",zh:"收購東芝家電",ko:"도시바 가전 인수"},desc:{en:"China's He-family-founded appliance maker bought 80.1% of Toshiba Lifestyle in 2016.",zh:"由何享健創立的中國家電企業，2016年收購東芝家電80.1%股權。",ko:"허샹젠이 창업한 중국 가전기업. 2016년 도시바 라이프스타일 지분 80.1%를 인수했다."}},
+{id:"nimoku",type:"succ",year:1961,yrs:"1950s–",name:{en:"Nimokukai club",zh:"二木會（社長會）",ko:"니모쿠카이(사장회)"},role:{en:"Postwar Mitsui group",zh:"戰後三井集團",ko:"전후 미쓰이 그룹"},desc:{en:"Monthly meeting of presidents of the core Mitsui companies; ties the group together without family ownership.",zh:"三井核心企業社長的定期聚會，在沒有家族所有權的情況下維繫集團。",ko:"미쓰이 핵심 기업 사장들의 정례 모임. 가족 소유 없이 그룹을 묶는다."}},
+{id:"sochiku",type:"rule",year:1722,yrs:"1722",name:{en:"Family code (Sōchiku Isho)",zh:"家訓《宗竺遺書》",ko:"가훈 「소치쿠 유서」"},role:{en:"Family rule",zh:"家規",ko:"가규"},desc:{en:"Required the Mitsui houses to keep the business undivided and run it jointly.",zh:"規定三井各家不得分割家業、共同經營。",ko:"미쓰이 각 가가 가업을 나누지 않고 공동 운영하도록 규정."}},
+{id:"kaken",type:"rule",year:1900,yrs:"1900",name:{en:"Family constitution",zh:"三井家憲",ko:"미쓰이 가헌"},role:{en:"Family rule",zh:"家規",ko:"가규"},desc:{en:"Modern restatement of the family code: eleven houses, fixed shares, no division or sale, decisions by the family council.",zh:"家訓的現代版本：十一家、固定持分、不得分割或出售，由同族會決策。",ko:"가훈의 근대판: 11가, 고정 지분, 분할・매각 금지, 동족회 의결."}},
+{id:"dissolution",type:"rule",year:1946,yrs:"1945–1947",name:{en:"Zaibatsu dissolution",zh:"財閥解體",ko:"자이바쓰 해체"},role:{en:"Occupation reform",zh:"盟軍佔領改革",ko:"점령기 개혁"},desc:{en:"The US-led occupation dissolved Mitsui Gōmei, sold the family's shares and barred family members from business posts.",zh:"美國主導的盟軍總部解散三井合名、出售家族持股，並禁止家族成員擔任企業職務。",ko:"미국 주도의 점령당국이 미쓰이합명을 해산하고 가문 지분을 매각했으며 가족의 기업 임원 취임을 금지했다."}},
+];
+const IMG={takatoshi:"Mitsui_Takatoshi.jpg",takayoshi:"Mitsui_Takayoshi.jpg",takamine:"Mitsui_Takamine.jpg",takakimi:"Mitsui_Takakimi(Hachirōemon_XI).jpg",
+ minomura:"Minomura_Rizaemon_01.jpg",masuda:"Masuda_Takashi.jpg",nakamigawa:"Nakamigawa_Hikojiro_01.jpg",dan:"Monsieur_Takuma_Dan.jpg",ikeda:"Ikeda_Shigeaki_circa_1937.jpg"};
+const imgURL=(f,w)=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width="+w;
+const isP=n=>n.type==="fam"||n.type==="mgr";
+const E=[
+["takatoshi","takahira","kin"],["takahira","takayoshi","kin",1],["takayoshi","takamine","kin"],["takamine","takakimi","kin"],
+["takatoshi","echigoya","lead"],["takatoshi","ryogae","lead"],["takahira","sochiku","rule"],["takamine","kaken","rule"],
+["takayoshi","bank","lead"],["minomura","bank","lead"],["minomura","bussan","lead"],["masuda","bussan","lead"],
+["nakamigawa","bank","lead"],["nakamigawa","shibaura","lead"],["nakamigawa","oji","lead"],["dan","mining","lead"],["dan","gomei","lead"],
+["ikeda","bank","lead"],["ikeda","gomei","lead"],["takamine","gomei","lead"],["takakimi","gomei","lead"],
+["gomei","bank","own"],["gomei","bussan","own"],["gomei","mining","own"],["gomei","fudosan","own"],["bank","shibaura","own"],
+["ryogae","bank","line"],["echigoya","mitsukoshi","line"],["shibaura","toshiba","line"],["bank","smbc","line"],["toshiba","midea","line"],
+["dissolution","gomei","rule"],["nimoku","bussan","own"],["nimoku","fudosan","own"],["nimoku","smbc","own"],["nimoku","toshiba","own"]
+];
+const ESTY={kin:{c:"#A23B2A",d:""},lead:{c:"#2B4C8C",d:""},own:{c:"#2F6F5E",d:"6 4"},line:{c:"#7A8494",d:"2 4"},rule:{c:"#B07A1E",d:"1 3"}};
+let L=(new URLSearchParams(location.search).get("lang"))||"en";
+const show={kin:1,lead:1,own:1,line:1,rule:1};
+let sel=null;
+const W=1500,H=760,svg=document.getElementById("g");
+svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.style.width="100%";svg.style.minWidth="1050px";svg.style.height="auto";
+// piecewise time scale
+const ST=[[1660,70],[1730,250],[1860,330],[1950,1150],[2020,1430]];
+function tx(y){for(let i=1;i<ST.length;i++){if(y<=ST[i][0]){const[a,xa]=ST[i-1],[b,xb]=ST[i];return xa+(y-a)/(b-a)*(xb-xa);}}return ST[ST.length-1][1];}
+const NW=150,NH=46,PW=176,PH=62;
+const nw=n=>isP(n)?PW:NW, nh=n=>isP(n)?PH:NH;
+N.forEach(n=>{n.x=tx(n.year);n.y=70+LAYER[n.type]*138;n.ty=n.y;n.tx=n.x;});
+// relax collisions (keep time order roughly, stay near layer)
+for(let it=0;it<400;it++){
+ for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j];const dx=b.x-a.x,dy=b.y-a.y;const ox=(nw(a)+nw(b))/2+14-Math.abs(dx),oy=(nh(a)+nh(b))/2+16-Math.abs(dy);
+  if(ox>0&&oy>0){if(ox<oy*1.6){const s=(dx>=0?1:-1)*ox/2;a.x-=s;b.x+=s;}else{const s=(dy>=0?1:-1)*oy/2;a.y-=s;b.y+=s;}}}
+ N.forEach(n=>{n.x+=(n.tx-n.x)*0.02;n.y+=(n.ty-n.y)*0.05;n.x=Math.max(nw(n)/2+8,Math.min(W-nw(n)/2-8,n.x));});
+}
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+const NS="http://www.w3.org/2000/svg";
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+const gAxis=el("g",{}),gE=el("g",{}),gN=el("g",{});
+function drawAxis(){gAxis.innerHTML="";const yb=H-36;el("line",{x1:40,y1:yb,x2:W-20,y2:yb,stroke:"#B8C0CC"},gAxis);
+ [1673,1722,1868,1900,1945,1990,2016].forEach(y=>{const x=tx(y);el("line",{x1:x,y1:yb-5,x2:x,y2:yb+5,stroke:"#8A94A6"},gAxis);const t=el("text",{x:x,y:yb+20,"text-anchor":"middle","font-size":12,fill:"#5B6475"},gAxis);t.textContent=y;});
+ const brk=el("text",{x:tx(1795),y:yb+20,"text-anchor":"middle","font-size":12,fill:"#8A94A6"},gAxis);brk.textContent="⋯";}
+const eEls=[];
+function path(a,b){const mx=(a.x+b.x)/2;return `M${a.x},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`;}
+function drawEdges(){gE.innerHTML="";eEls.length=0;E.forEach(e=>{const a=byId[e[0]],b=byId[e[1]],s=ESTY[e[2]];
+ const p=el("path",{d:path(a,b),class:"edge",stroke:s.c,"stroke-dasharray":e[3]?"8 5":s.d},gE);p.style.display=show[e[2]]?"":"none";eEls.push({e,p});});}
+const nEls={};
+function drawNodes(){gN.innerHTML="";N.forEach(n=>{const g=el("g",{class:"node",transform:`translate(${n.x},${n.y})`},gN);
+ const c=COLOR[n.type];
+ if(isP(n)){
+  el("rect",{x:-PW/2,y:-PH/2,width:PW,height:PH,rx:PH/2,fill:c,stroke:c,"stroke-width":1.8},g);
+  const cid="clip-"+n.id;const cp=el("clipPath",{id:cid},g);el("circle",{cx:-PW/2+PH/2,cy:0,r:PH/2-5},cp);
+  el("circle",{cx:-PW/2+PH/2,cy:0,r:PH/2-4,fill:"#fff"},g);
+  if(IMG[n.id]){const im=el("image",{x:-PW/2+5,y:-PH/2+5,width:PH-10,height:PH-10,preserveAspectRatio:"xMidYMin slice","clip-path":`url(#${cid})`},g);im.setAttributeNS("http://www.w3.org/1999/xlink","href",imgURL(IMG[n.id],120));im.setAttribute("href",imgURL(IMG[n.id],120));}
+  else{const t0=el("text",{x:-PW/2+PH/2,y:5,"text-anchor":"middle",fill:c,style:"font-size:15px"},g);t0.textContent=n.name.zh.slice(-2);}
+  const tx0=-PW/2+PH+4,tw=PW-PH-12;
+  const t=el("text",{x:tx0,y:-3,fill:"#fff"},g);t.textContent=n.name[L];
+  const y=el("text",{x:tx0,y:14,class:"yr",style:"fill:#E9ECF1"},g);y.textContent=n.yrs;fit(t,tw);
+ }else{
+  el("rect",{x:-NW/2,y:-NH/2,width:NW,height:NH,rx:8,fill:"#fff",stroke:c,"stroke-width":1.8},g);
+  const t=el("text",{"text-anchor":"middle",y:-2,fill:c},g);t.textContent=n.name[L];
+  const y=el("text",{"text-anchor":"middle",y:14,class:"yr"},g);y.textContent=n.yrs;fit(t,NW-12);
+ }
+ nEls[n.id]=g;
+ g.addEventListener("mouseenter",()=>hl(n.id));g.addEventListener("mouseleave",()=>hl(sel));
+ g.addEventListener("pointerdown",ev=>drag(ev,n));});}
+function fit(t,w){let fs=13;while(t.getComputedTextLength()>w&&fs>9){fs-=0.5;t.style.fontSize=fs+"px";}}
+function nbrs(id){const s=new Set([id]);E.forEach(e=>{if(!show[e[2]])return;if(e[0]===id)s.add(e[1]);if(e[1]===id)s.add(e[0]);});return s;}
+function hl(id){if(!id){Object.values(nEls).forEach(g=>g.classList.remove("dim"));eEls.forEach(o=>o.p.classList.remove("dim"));return;}
+ const s=nbrs(id);for(const k in nEls)nEls[k].classList.toggle("dim",!s.has(k));eEls.forEach(o=>o.p.classList.toggle("dim",!(o.e[0]===id||o.e[1]===id)));}
+function drag(ev,n){ev.preventDefault();const pt=svg.createSVGPoint();let moved=false;const g=nEls[n.id];g.style.cursor="grabbing";
+ const mv=e=>{pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());if(Math.abs(p.x-n.x)+Math.abs(p.y-n.y)>2)moved=true;n.x=p.x;n.y=p.y;g.setAttribute("transform",`translate(${n.x},${n.y})`);eEls.forEach(o=>{if(o.e[0]===n.id||o.e[1]===n.id)o.p.setAttribute("d",path(byId[o.e[0]],byId[o.e[1]]));});};
+ const up=()=>{window.removeEventListener("pointermove",mv);window.removeEventListener("pointerup",up);g.style.cursor="";if(!moved)select(n.id);};
+ window.addEventListener("pointermove",mv);window.addEventListener("pointerup",up);}
+function select(id){sel=id;hl(id);panel();}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+function panel(){const u=UI[L],P=document.getElementById("panel");if(!sel){P.innerHTML=`<p style="color:#5B6475">${u.hint}</p>`;return;}
+ const n=byId[sel];let h=IMG[n.id]?`<figure class="ph"><img src="${imgURL(IMG[n.id],360)}" alt="${esc(n.name[L])}"><figcaption><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(IMG[n.id])}" target="_blank" rel="noopener">${u.credit}</a></figcaption></figure>`:"";h+=`<span class="tag" style="background:${COLOR[n.type]}">${u.types[n.type]}</span><h2>${esc(n.name[L])}</h2><div class="meta">${n.yrs} · ${esc(n.role[L])}</div><p>${esc(n.desc[L])}</p><h3>${u.links}</h3><ul>`;
+ E.forEach(e=>{if(e[0]===sel||e[1]===sel){const o=byId[e[0]===sel?e[1]:e[0]];h+=`<li><span style="color:${ESTY[e[2]].c}">${u.edges[e[2]]}</span> · <a data-id="${o.id}">${esc(o.name[L])}</a></li>`;}});
+ P.innerHTML=h+"</ul>";P.querySelectorAll("a[data-id]").forEach(a=>a.onclick=()=>select(a.dataset.id));}
+function legend(){const u=UI[L];let h="";for(const k in COLOR){const box=k==="fam"||k==="mgr"?`<span class="dot" style="background:${COLOR[k]}"></span>`:`<span class="sq" style="border:2px solid ${COLOR[k]}"></span>`;h+=`<span class="k">${box}${u.types[k]}</span>`;}
+ h+=`<span style="width:12px"></span>`;for(const k in ESTY){h+=`<label><input type="checkbox" data-e="${k}" ${show[k]?"checked":""}><span class="ln" style="border-top-color:${ESTY[k].c};border-top-style:${ESTY[k].d?"dashed":"solid"}"></span>${u.edges[k]}</label>`;}
+ const lg=document.getElementById("legend");lg.innerHTML=h;lg.querySelectorAll("input").forEach(i=>i.onchange=()=>{show[i.dataset.e]=i.checked?1:0;drawEdges();hl(sel);});}
+function render(){const u=UI[L];document.documentElement.lang=L==="zh"?"zh-Hant":L;document.title=u.t;
+ document.getElementById("t").textContent=u.t;document.getElementById("st").textContent=u.st;document.getElementById("ah").textContent=u.ah;document.getElementById("ap").textContent=u.ap;
+ document.getElementById("sh").textContent=u.sh;document.getElementById("src").innerHTML=u.src.map(s=>`<li>${esc(s)}</li>`).join("");
+ document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+ legend();drawAxis();drawEdges();drawNodes();hl(sel);panel();}
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{L=b.dataset.l;render();});
+render();
+</script>
+</body>
+</html>
