@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organized Crime and Business Network</title>
+<style>
+:root{--ink:#1B2A41;--grey:#5B6475;--line:#D5DAE1;--bg:#F6F7F9}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#fff}
+header{padding:22px 28px 10px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:26px;line-height:1.25}
+.sub{margin:4px 0 0;color:var(--grey);font-size:15px;max-width:900px}
+.langs button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 14px;border-radius:20px;cursor:pointer;margin-left:4px}
+.langs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;padding:6px 28px 10px;font-size:13px;color:var(--grey);align-items:center}
+.bar .k{display:inline-flex;align-items:center;gap:6px}
+.bar label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.ln{display:inline-block;width:26px;height:0;border-top:2px solid}
+.shape{display:inline-block;width:16px;height:11px;border:2px solid var(--ink)}
+.regs button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;padding:4px 11px;border-radius:14px;cursor:pointer;margin-right:4px}
+.regs button.on{color:#fff}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-top:1px solid var(--line)}
+#wrap{position:relative;overflow:auto;background:var(--bg)}
+svg{display:block;user-select:none}
+.node{cursor:grab}
+.node text{pointer-events:none;font-size:12.5px;font-weight:600}
+.node .yr{font-size:10.5px;font-weight:400}
+.edge{fill:none;stroke-width:1.6;opacity:.75}
+.dim{opacity:.1}
+.hide{display:none}
+aside{border-left:1px solid var(--line);padding:18px 20px;overflow:auto;max-height:calc(100vh - 150px)}
+aside h2{margin:0 0 2px;font-size:20px}
+aside .meta{color:var(--grey);font-size:13px;margin-bottom:10px}
+aside p{font-size:14.5px;line-height:1.6;margin:0 0 12px}
+aside h3{font-size:13px;color:var(--grey);margin:16px 0 6px;letter-spacing:.04em}
+aside ul{padding-left:18px;margin:0;font-size:14px;line-height:1.7}
+aside li a{color:var(--ink);cursor:pointer;text-decoration:underline dotted}
+.tag{display:inline-block;font-size:12px;color:#fff;border-radius:10px;padding:1px 9px;margin:0 4px 8px 0}
+.warn{font-size:12.5px;color:#8a4b00;background:#FFF6E5;border-radius:8px;padding:8px 10px}
+section.note{padding:20px 28px 34px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:28px}
+section.note h3{margin:0 0 8px;font-size:16px}
+section.note p,section.note li{font-size:14px;line-height:1.7;color:#2c3747}
+@media (max-width:900px){header,.bar{padding-left:16px;padding-right:16px}main{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line);max-height:none}section.note{grid-template-columns:1fr;padding:20px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="t"></h1><p class="sub" id="st"></p></div>
+  <div class="langs"><button data-l="zh">中文</button><button data-l="en">English</button></div>
+</header>
+<div class="bar regs" id="regs"></div>
+<div class="bar" id="legend"></div>
+<main>
+  <div id="wrap"><svg id="g"></svg></div>
+  <aside id="panel"></aside>
+</main>
+<section class="note">
+  <div><h3 id="ah"></h3><p id="ap"></p><p id="ap2"></p></div>
+  <div><h3 id="sh"></h3><ul id="src"></ul></div>
+</section>
+<script>
+const UI={
+ zh:{t:"黑道組織與企業社會網絡圖：台灣・日本・法國・香港・中國",st:"組織、關鍵人物、他們經營或控制的企業，以及國家的法律回應。可拖曳節點、滑過高亮、點選看說明；上方按鈕可只看某一地區。",
+  regs:{all:"全部",JP:"日本",TW:"台灣",FR:"法國",HK:"香港",CN:"中國"},
+  types:{org:"黑道組織",person:"關鍵人物",firm:"企業與外圍團體",state:"法律・判決・事件"},
+  edges:{lead:"領導／創立",kin:"親屬",firm:"經營／控制企業",split:"分裂／分支",state:"國家處置／事件",alleged:"指控（未經定罪）"},
+  hint:"點選節點，查看組織、人物或企業的說明。",links:"關聯",
+  ah:"黑道如何透過網絡經營企業",
+  ap:"五個社會的黑道都把暴力轉換成「信任」與「市場力量」，再轉換成合法資產。日本暴力團公開存在，田岡一雄以碼頭裝卸與演藝經紀供養山口組，稻川會石井進則在泡沫經濟中以北祥產業炒股；台灣竹聯幫以堂口分工，近年案件集中在保全、類保險商品與空殼公司洗錢，天道盟則以帳務管理與保全公司取得合法外殼；法國科西嘉與馬賽黑幫以同鄉與家族紐帶經營賭場、夜店與毒品；香港14K尹國駒從澳門賭廳走向跨國投資與「文化協會」；中國的劉漢、劉涌把黑社會性質組織包裝成企業集團，並依附地方「保護傘」。",
+  ap2:"網絡觀點：度中心性高的節點多是組長或財務核心；連接黑道與企業、政界的節點是「掮客」。國家的回應（暴對法、組織犯罪條例、沒收得益、制裁）就是切斷這些連線。",
+  sh:"資料來源與說明",warn:"本圖僅供犯罪學教學。所列內容依據判決、政府文件與主要媒體報導；標示「指控」者未經定罪，當事人否認。偵查中案件之當事人以姓氏代稱或不列名。",
+  src:["日本警察廳《組織犯罪の情勢》；Hill, P. (2003) The Japanese Mafia. Oxford UP.","Chin, K. (2003) Heijin: Organized Crime, Business, and Politics in Taiwan. M.E. Sharpe.","聯合報、鏡週刊、TVBS、三立新聞、自由時報之偵辦與判決報導（2003–2025）","McCoy, A. (1972/2003) The Politics of Heroin；法國參議院毒品走私調查報告（2024）","U.S. Department of the Treasury press release sm1206 (9 Dec 2020)","中國最高人民法院、湖北咸寧中院（劉漢案，2014）、最高法院再審劉涌案（2003）公開資訊","Gambetta, D. (1993) The Sicilian Mafia; Varese, F. (2011) Mafias on the Move."]},
+ en:{t:"Organized Crime and Business Network: Taiwan · Japan · France · Hong Kong · China",st:"Criminal organisations, key figures, the firms they ran or controlled, and the state's legal response. Drag nodes, hover to highlight, click for details; use the buttons to show one society.",
+  regs:{all:"All",JP:"Japan",TW:"Taiwan",FR:"France",HK:"Hong Kong",CN:"China"},
+  types:{org:"Criminal organisation",person:"Key figure",firm:"Firm / front body",state:"Law · ruling · event"},
+  edges:{lead:"Led / founded",kin:"Kinship",firm:"Ran / controlled firm",split:"Split / branch",state:"State action / event",alleged:"Alleged (not convicted)"},
+  hint:"Click a node to see what the organisation, person or firm is.",links:"Connections",
+  ah:"How criminal networks run businesses",
+  ap:"In all five societies, gangs convert violence into trust and market power, and then into legal assets. Japan's yakuza exist openly: Taoka Kazuo financed the Yamaguchi-gumi through stevedoring and talent booking, and the Inagawa-kai's Ishii Susumu speculated in shares through Hokusho Sangyo during the bubble. Taiwan's Bamboo Union works through branches, with recent cases in security firms, unlicensed pseudo-insurance and shell-company laundering, while the Celestial Alliance used debt-collection and security companies as legal shells. The Corsican and Marseille milieu ran casinos, nightclubs and drugs through village and family ties. Hong Kong's Wan Kuok-koi moved from Macau VIP rooms to cross-border investment and 'cultural associations'. In China, Liu Han and Liu Yong dressed mafia-type groups up as conglomerates protected by local officials.",
+  ap2:"Network view: high-degree nodes tend to be bosses or money managers; nodes linking gangs to firms and politics are brokers. State responses — anti-gang laws, asset confiscation, sanctions — work by cutting these ties.",
+  sh:"Sources and notes",warn:"For teaching criminology only. Content follows court rulings, government documents and major media reports. Ties marked 'alleged' are unproven and denied. People in cases still under investigation are identified by surname only or not named.",
+  src:["National Police Agency of Japan, annual organised-crime reports; Hill, P. (2003) The Japanese Mafia. Oxford UP.","Chin, K. (2003) Heijin: Organized Crime, Business, and Politics in Taiwan. M.E. Sharpe.","Taiwanese media reports on investigations and rulings: United Daily News, Mirror Media, TVBS, SETN, Liberty Times (2003–2025)","McCoy, A. (1972/2003) The Politics of Heroin; French Senate inquiry into drug trafficking (2024)","U.S. Department of the Treasury press release sm1206 (9 Dec 2020)","Public information from China's Supreme People's Court, Xianning Intermediate Court (Liu Han, 2014) and the Supreme Court retrial of Liu Yong (2003)","Gambetta, D. (1993) The Sicilian Mafia; Varese, F. (2011) Mafias on the Move."]}
+};
+const RC={JP:"#A23B2A",TW:"#2F6F5E",FR:"#2B4C8C",HK:"#6B3E75",CN:"#A8691A"};
+const REGS=["JP","TW","FR","HK","CN"];
+const TYPES=["org","person","firm","state"];
+// id, region, type, yrs, name{zh,en}, role{zh,en}, desc{zh,en}
+const N=[
+// ---- Japan
+["yamaguchi","JP","org","1915–",["山口組","Yamaguchi-gumi"],["日本最大暴力團，神戶","Japan's largest syndicate, Kobe"],["1915年由山口春吉在神戶港以碼頭勞力供應起家；第三代田岡一雄時擴張為全國組織。","Founded in 1915 by Yamaguchi Harukichi supplying dock labour in Kobe; became national under third boss Taoka Kazuo."]],
+["kobeyg","JP","org","2015–",["神戶山口組","Kobe Yamaguchi-gumi"],["2015年分裂出的組織","Breakaway group, 2015"],["2015年由山口組部分直系組織分出，引發長期抗爭；2017年再分出任俠山口組（後改名絆會）。","Split from the Yamaguchi-gumi in 2015, starting a long feud; the Ninkyo group broke away again in 2017."]],
+["inagawa","JP","org","1949–",["稻川會","Inagawa-kai"],["東京・神奈川","Tokyo & Kanagawa"],["稻川聖城戰後在橫濱一帶創立，為關東主要暴力團之一。","Founded after the war around Yokohama by Inagawa Kakuji; a major Kanto syndicate."]],
+["taoka","JP","person","1913–1981",["田岡一雄","Taoka Kazuo"],["山口組第三代組長（1946–1981）","3rd boss of the Yamaguchi-gumi (1946–81)"],["把山口組企業化的關鍵人物：以甲陽運輸承包神戶港裝卸，以神戶藝能社經營演藝經紀，使組織有穩定的合法收入。","Turned the Yamaguchi-gumi into a business: Koyo Transport handled stevedoring at Kobe port and Kobe Geinosha booked entertainers, giving the group legal income."]],
+["tsukasa","JP","person","1942–",["司忍","Tsukasa Shinobu"],["山口組第六代組長（2005–）","6th boss of the Yamaguchi-gumi (2005–)"],["出身名古屋弘道會；任內發生2015年分裂。2025年山口組向兵庫縣警提出終止抗爭的誓約。","From the Nagoya-based Kodo-kai; the 2015 split happened on his watch. In 2025 the group pledged to police to end the feud."]],
+["ishii","JP","person","1924–1991",["石井進","Ishii Susumu"],["稻川會第二代會長","2nd chairman of the Inagawa-kai"],["泡沫經濟時期透過北祥產業從事不動產與股票投資，1989年大量買進東急電鐵股票；資金來自證券公司關係企業融資與東京佐川急便的債務保證。","During the bubble he invested in property and shares through Hokusho Sangyo, buying heavily into Tokyu Corp. in 1989 with brokerage-linked loans and guarantees from Tokyo Sagawa Kyubin."]],
+["koyo","JP","firm","1940s–",["甲陽運輸","Koyo Transport"],["神戶港碼頭裝卸","Stevedoring, Kobe port"],["田岡一雄經營的港灣裝卸公司，以組員管理碼頭工人。","Taoka's stevedoring company, with members managing dockworkers."]],
+["geinosha","JP","firm","1950s–",["神戶藝能社","Kobe Geinosha"],["演藝經紀、巡迴公演","Talent booking and tours"],["安排美空雲雀等歌手的巡迴公演；興行是現金生意，容易掌控。","Booked tours for singers such as Misora Hibari; touring was a cash business that was easy to control."]],
+["hokusho","JP","firm","1980s",["北祥產業","Hokusho Sangyo"],["石井進的投資公司","Ishii's investment company"],["不動產與股票投資的白手套公司，是1991–92年證券與佐川醜聞的核心。","Front company for property and share deals at the centre of the 1991–92 brokerage and Sagawa scandals."]],
+["tokyu","JP","firm","1989",["東急電鐵股票","Tokyu Corp. shares"],["炒股標的","Target of share buying"],["1989年北祥產業大量買進東急電鐵股票，與證券公司的關係引發社會批判。","Hokusho Sangyo bought large blocks of Tokyu shares in 1989; its brokerage ties drew public outrage."]],
+["sagawa","JP","firm","1992",["東京佐川急便","Tokyo Sagawa Kyubin"],["運輸企業，提供債務保證","Logistics firm; gave guarantees"],["為北祥產業等提供巨額債務保證；1992年東京佐川急便事件揭露黑道、企業與政界的金錢往來。","Guaranteed huge loans to Hokusho and others; the 1992 scandal exposed money ties among gangsters, business and politics."]],
+["botaiho","JP","state","1992",["暴力團對策法","Anti-Boryokudan Act"],["指定暴力團、禁止不當要求","Designation, ban on extortionate demands"],["1992年施行；公安委員會可指定暴力團並禁止其利用組織威力的不當要求；2008年修法使組長負連帶賠償責任。","In force 1992; lets public-safety commissions designate syndicates and ban demands backed by their power; bosses made liable for damages in 2008."]],
+["haijo","JP","state","2011",["暴力團排除條例","Organised Crime Exclusion Ordinances"],["全國都道府縣施行","All prefectures"],["2011年全國施行，禁止企業與一般人向暴力團提供利益；銀行、租屋契約須加入排除反社會勢力條款。","In force nationwide by 2011; bars businesses and citizens from benefiting gangs, and requires anti-gang clauses in bank and lease contracts."]],
+// ---- Taiwan
+["bamboo","TW","org","1956–",["竹聯幫","Bamboo Union"],["台灣最大幫派","Taiwan's largest gang"],["1956年在永和竹林路一帶成立；總堂下設天堂、地堂、忠堂、孝堂、仁堂、愛堂、梅花堂等數十個堂口，各設堂主。","Formed in 1956 around Zhulin Road, Yonghe; a headquarters over dozens of branches, each led by a branch chief."]],
+["celestial","TW","org","1986–",["天道盟","Celestial Alliance"],["本省角頭聯盟","Alliance of local bosses"],["1986年由一清專案中入獄的本省角頭在獄中籌組，下設太陽會、鷹中會等各「會」，結構比竹聯幫鬆散。","Founded in 1986 by local bosses jailed in the 1984 crackdown; made up of semi-independent branches."]],
+["yingzhong","TW","org","1990s–",["鷹中會","Ying-chung branch"],["天道盟分會","Celestial Alliance branch"],["2003年查獲其經營的帳務管理公司以外洩健保資料追債；之後以保全公司名義從事保全業務。","In 2003 its debt-collection firm was found using leaked health-insurance data; it later ran a security company."]],
+["chenqili","TW","person","1943–2007",["陳啟禮","Chen Chi-li"],["竹聯幫領導人","Bamboo Union leader"],["1980年代推動堂口化、企業化經營。1984年受情報局官員指使，在美國殺害作家劉宜良（江南案），被判無期徒刑後減刑出獄；晚年旅居柬埔寨，2007年在香港病逝。","Organised the gang into branches in the 1980s. In 1984 he killed writer Henry Liu in the US on orders from intelligence officials; later lived in Cambodia and died in Hong Kong in 2007."]],
+["changanle","TW","person","1948–",["張安樂（白狼）","Chang An-lo (White Wolf)"],["竹聯幫前領導人物","Former Bamboo Union figure"],["1985年在美國因販毒案入獄；1996年遭通緝後赴中國，2005年創立中華統一促進黨，2013年返台。","Jailed in the US on drug charges in 1985; fled to China in 1996, founded a pro-unification party in 2005 and returned in 2013."]],
+["lofuzhu","TW","person","1940s–",["羅福助","Lo Fu-chu"],["天道盟創盟人物、前立委","Alliance co-founder; ex-legislator"],["1986年在獄中參與籌組天道盟（本人否認盟主身分）；1996–2005年連任三屆立法委員；2012年違反證券交易法等罪判刑4年定讞，未到案遭通緝。","Helped found the alliance in jail in 1986 (denies leading it); legislator 1996–2005; received a final four-year sentence for securities offences in 2012 and became a fugitive."]],
+["cupp","TW","firm","2005–",["中華統一促進黨","China Unification Promotion Party"],["政黨（外圍團體）","Political party"],["張安樂在中國期間創立的政黨，被視為黑道人物投入政治的案例。","Party founded by Chang while in China; an example of gang figures entering politics."]],
+["jinan","TW","firm","2020s",["保全公司「安心專案」","Security firm 'peace of mind' plan"],["類保險商品詐欺","Pseudo-insurance fraud"],["幫派成員設立保全公司，與天龍堂會長合作，向約2,800名長者與身障者販售未經許可的「安心專案」，獲利約1億元，依詐欺與保險法起訴。","A member's security company, with a branch head, sold an unlicensed plan to about 2,800 elderly and disabled people for about NT$100m; charged with fraud and Insurance Act offences."]],
+["shells","TW","firm","2020s",["化妝品貿易公司＋29間空殼公司","Cosmetics firm + 29 shell companies"],["洗錢（偵辦中）","Laundering (under investigation)"],["戴姓堂主涉嫌以化妝品貿易公司為掩護，設29間人頭公司替詐騙集團與地下博弈代收代付，半年金流約4.2億元。","A branch head surnamed Tai allegedly used a cosmetics firm and 29 nominee shells to move about NT$420m for fraud rings and illegal gambling in six months."]],
+["jinrong","TW","firm","2003",["帳務管理公司","Debt-collection company"],["討債","Debt collection"],["鷹中會經營的帳務管理公司，2003年被查獲以外洩健保資料追討債務。","Run by the Ying-chung branch; caught in 2003 using leaked health-insurance data to chase debts."]],
+["yzsec","TW","firm","2000s–",["保全公司","Security company"],["合法外殼","Legal shell"],["以合法保全執照僱用人力、取得地盤，是台灣幫派常見的合法外殼。","A licensed security firm gives a gang legal manpower and turf — a common legal shell in Taiwan."]],
+["yiqing","TW","state","1984",["一清專案／江南案","Operation Cleansweep / Henry Liu case"],["大規模掃黑","Nationwide crackdown"],["1984年江南案後，政府展開一清專案逮捕大批幫派份子；入獄的角頭在獄中結盟，促成天道盟。","After the Henry Liu murder in 1984 the state rounded up gangsters; jailed bosses then formed the Celestial Alliance."]],
+["ocpa","TW","state","1996",["組織犯罪防制條例","Organized Crime Prevention Act"],["1996年制定，2017年修正","1996; amended 2017"],["處罰發起、主持、操縱、指揮或參與犯罪組織者；2017年修法放寬定義，詐騙集團也能適用。","Punishes those who found, lead or join criminal organisations; the 2017 amendment broadened it to cover fraud rings."]],
+["ruling12","TW","state","2012",["2012年證交法案定讞","2012 securities ruling"],["羅福助判刑4年","Four-year sentence for Lo"],["最高法院維持羅福助違反證券交易法、商業會計法等罪判決，判刑4年定讞。","The Supreme Court upheld Lo's conviction for securities and accounting offences: four years."]],
+// ---- France
+["frconn","FR","org","1930s–1972",["French Connection","French Connection"],["馬賽海洛因走私網絡","Marseille heroin network"],["以科西嘉黑幫為核心，把土耳其鴉片在馬賽地下製毒所加工成海洛因，經船運輸往紐約。","Corsican-led network that refined Turkish opium into heroin in Marseille labs and shipped it to New York."]],
+["brise","FR","org","1970s–2010s",["Brise de Mer","Brise de Mer"],["科西嘉巴斯提亞幫派","Bastia, Corsica"],["名稱來自巴斯提亞一家酒吧；1990年日內瓦 UBS 銀行搶案取得資本，投資賭場、遊戲機、不動產與夜店；2008–2012年成員相繼遭暗殺而瓦解。","Named after a Bastia bar; capital from the 1990 UBS Geneva heist went into casinos, slot machines, property and nightclubs; most leaders were killed in 2008–2012."]],
+["dz","FR","org","2020s",["DZ Mafia","DZ Mafia"],["馬賽毒品幫派","Marseille drug gang"],["馬賽北區的毒品販售網絡之一，與 Yoda 幫爭奪販毒點；2023年馬賽毒品相關凶殺約49件。","One of the drug networks in northern Marseille, at war with the Yoda gang; about 49 drug-related killings in Marseille in 2023."]],
+["aguerini","FR","person","1902–1967",["Antoine Guérini","Antoine Guérini"],["戰後馬賽黑幫首領","Post-war Marseille boss"],["與弟弟 Mémé 共同掌控馬賽黑幫圈，經營酒吧、夜總會與賭場；1947年碼頭罷工時協助打擊共產黨工會，換取政治默許。1967年遭槍殺。","With his brother ran the Marseille milieu, owning bars, nightclubs and gambling dens; helped break communist dock strikes in 1947. Shot dead in 1967."]],
+["mguerini","FR","person","1908–1982",["Barthélemy « Mémé » Guérini","Barthélemy 'Mémé' Guérini"],["Guérini 兄弟之一","The other Guérini brother"],["與兄長共同經營夜生活產業，並與海洛因走私網絡相連。","Ran the nightlife businesses with his brother and was tied to the heroin trade."]],
+["nightlife","FR","firm","1940s–60s",["馬賽酒吧、夜總會、賭場","Marseille bars, clubs, gambling"],["夜生活產業","Nightlife"],["Guérini 兄弟的合法與半合法事業，是現金與人脈的來源。","The Guérinis' legal and semi-legal businesses — a source of cash and contacts."]],
+["labs","FR","firm","1950s–1972",["馬賽地下製毒所","Marseille heroin labs"],["海洛因加工","Heroin refining"],["French Connection 的生產端，1970年代初在美法合作下被瓦解。","The production end of the French Connection, dismantled with US–French cooperation by the early 1970s."]],
+["wagram","FR","firm","2011",["Cercle Wagram","Cercle Wagram"],["巴黎賭博俱樂部","Paris gaming club"],["2011年警方查辦巴黎 Cercle Wagram 賭博俱樂部，涉及與 Brise de Mer 相關的科西嘉幫派控制經營。","Raided in 2011 over control by Corsican gangsters linked to the Brise de Mer."]],
+["deal","FR","firm","2020s",["販毒點（points de deal）","Drug-dealing points"],["街頭毒品零售","Street drug retail"],["在社會住宅社區設置的販毒點，以青少年擔任把風與送貨，是馬賽幫派的主要收入。","Retail drug points in housing estates, staffed by teenagers as lookouts and runners — the gangs' main income."]],
+["ubs","FR","state","1990",["1990年日內瓦 UBS 搶案","1990 UBS Geneva heist"],["約3,000萬瑞士法郎","About CHF 30m"],["Brise de Mer 成員犯下的銀行搶案，被稱為「世紀搶案」，所得成為其投資賭場與不動產的原始資本。","Bank robbery by Brise de Mer members; the loot became seed capital for casinos and property."]],
+["law2025","FR","state","2025",["反毒品走私法","Anti-drug-trafficking law"],["設國家反有組織犯罪檢察署（PNACO）","Creates a national organised-crime prosecutor"],["2025年通過「讓法國擺脫毒品走私陷阱」法，2026年起設 PNACO，並設置高度戒備監獄關押毒梟。","The 2025 law to get France out of the drug-trafficking trap created the PNACO prosecutor's office from 2026 and high-security prisons for kingpins."]],
+// ---- Hong Kong
+["sunyeeon","HK","org","1919–",["新義安","Sun Yee On"],["香港主要三合會","Major Hong Kong triad"],["源自1919年的義安工商總會，以潮州籍為主，是香港勢力最大的三合會之一。","Traces back to a 1919 Chiu Chow merchants' association; one of Hong Kong's largest triads."]],
+["k14","HK","org","1945–",["14K","14K"],["香港、澳門三合會","Triad in HK and Macau"],["1945年由國民黨軍官葛肇煌在廣州創立，1949年後遷港；派系眾多，在澳門賭業影響力大。","Founded in Guangzhou in 1945 by KMT officer Kot Siu-wong and moved to Hong Kong after 1949; many factions, strong in Macau gambling."]],
+["woshingwo","HK","org","1930s–",["和勝和","Wo Shing Wo"],["和字頭三合會","'Wo' family triad"],["歷史最久的和字頭三合會之一，活躍於娛樂場所與地區生意。","One of the oldest 'Wo' triads, active in nightlife and local businesses."]],
+["wan","HK","person","1955–",["尹國駒（崩牙駒）","Wan Kuok-koi ('Broken Tooth')"],["澳門14K頭目","14K boss in Macau"],["1990年代控制澳門賭場貴賓廳並投資電影；1999年被判刑，2012年出獄；2018年在柬埔寨成立世界洪門歷史文化協會，並以東美集團投資緬甸賽西港。2020年遭美國財政部制裁。","Controlled Macau casino VIP rooms and financed a film in the 1990s; jailed in 1999 and released in 2012; set up a Hongmen association in Cambodia in 2018 and invested in Myanmar through Dongmei Group. Sanctioned by the US Treasury in 2020."]],
+["vip","HK","firm","1990s",["澳門賭場貴賓廳","Macau casino VIP rooms"],["賭廳承包","Junket rooms"],["1990年代澳門賭業由三合會爭奪貴賓廳承包權，引發多起暴力事件。","Triads fought over VIP-room contracts in 1990s Macau, leading to frequent violence."]],
+["film","HK","firm","1998",["電影《濠江風雲》","Film 'Casino'"],["以本人為原型的電影","Film based on his life"],["尹國駒出資、以其經歷為藍本的電影，1998年上映。","Film financed by Wan and based on his life, released in 1998."]],
+["dongmei","HK","firm","2010s–",["東美集團","Dongmei Group"],["香港註冊投資集團","Hong Kong investment group"],["美國財政部指尹國駒主導此集團，並為緬甸賽西港賭場園區的主要投資者。","The US Treasury says Wan heads the group, the main investor in Myanmar's Saixigang zone."]],
+["hongmen","HK","firm","2018–",["世界洪門歷史文化協會","World Hongmen History and Culture Association"],["柬埔寨文化團體","Cambodia-based association"],["2018年在金邊成立；美國財政部指14K利用其漂白形象並拉攏當地政商菁英。","Launched in Phnom Penh in 2018; the US Treasury says the 14K uses it to look legitimate and court local elites."]],
+["saixigang","HK","firm","2010s–",["緬甸賽西港園區","Saixigang zone, Myanmar"],["賭場與開發區","Casino and development zone"],["東美集團投資的緬甸開發區，被指涉及賭博等非法活動。","Myanmar zone backed by Dongmei Group, linked to gambling and other illicit activity."]],
+["wins","HK","firm","1980s–",["永盛電影","Win's Entertainment"],["香港電影公司","Hong Kong film company"],["向氏家族經營的電影公司。1992年美國參議院聽證中有證人指新義安由向氏家族領導，向家一貫否認。","Film company run by the Heung family. A witness at a 1992 US Senate hearing named the family as Sun Yee On leaders, which the family has always denied."]],
+["osco","HK","state","1994",["有組織及嚴重罪行條例","OSCO"],["1994年；可沒收犯罪得益","1994; confiscates proceeds"],["賦予調查與沒收犯罪得益的權力；《社團條例》另規定身為或自稱三合會成員即屬違法。","Gives powers to investigate and confiscate proceeds; under the Societies Ordinance, triad membership itself is an offence."]],
+["macau99","HK","state","1999",["1999年澳門判刑","1999 Macau conviction"],["判刑15年","15-year sentence"],["澳門回歸前，尹國駒以黑社會等罪被判刑，2012年出獄。","Wan was convicted of triad offences just before Macau's handover; released in 2012."]],
+["ofac","HK","state","2020",["美國財政部制裁","US Treasury sanctions"],["全球馬格尼茨基法","Global Magnitsky"],["2020年12月9日制裁尹國駒、東美集團、世界洪門歷史文化協會與帛琉洪門協會。","On 9 Dec 2020 the US sanctioned Wan, Dongmei Group, the World Hongmen association and a Palau Hongmen association."]],
+// ---- China
+["liuhan_org","CN","org","1990s–2013",["劉漢黑社會性質組織","Liu Han's mafia-type group"],["四川、湖北","Sichuan & Hubei"],["法院認定以漢龍集團為外殼，以暴力（含殺人）排除對手、壟斷礦權。","Courts found it used Hanlong Group as a shell and violence, including murder, to remove rivals and monopolise mining rights."]],
+["liuyong_org","CN","org","1990s–2000",["劉涌黑社會性質組織","Liu Yong's mafia-type group"],["瀋陽","Shenyang"],["以嘉陽集團為外殼，以暴力壟斷地方市場。","Used Jiayang Group as cover and violence to dominate local markets."]],
+["ming","CN","org","2010s–2023",["果敢明家犯罪集團","Ming family group, Kokang"],["緬北家族犯罪集團","Family crime group, northern Myanmar"],["緬北果敢地方家族，控制電信詐騙園區並擁有武裝；2023年被移交中國，2025年中國法院一審判處多名家族成員死刑。","A Kokang clan that ran scam compounds with its own militia; handed to China in 2023, several members sentenced to death in 2025."]],
+["liuhan","CN","person","1965–2015",["劉漢","Liu Han"],["漢龍集團董事局主席","Chairman, Hanlong Group"],["四川商人，以賭場與期貨起家，擴張至礦業、水電、房地產；曾任政協委員。2014年一審判處死刑，2015年執行。","Sichuan tycoon who started in gambling and futures and grew into mining, hydropower and property; a political-consultative member. Sentenced to death in 2014, executed in 2015."]],
+["liuwei","CN","person","–2015",["劉維","Liu Wei"],["劉漢之弟","Liu Han's brother"],["負責集團的暴力部門，與劉漢同案判處死刑並執行。","Ran the group's enforcers; sentenced and executed in the same case."]],
+["liuyong","CN","person","1960–2003",["劉涌","Liu Yong"],["嘉陽集團董事長","Chairman, Jiayang Group"],["曾任瀋陽市人大代表；2002年二審改判死緩引發輿論，2003年最高法院提審改判死刑並執行。","A Shenyang people's congress deputy; his 2002 appeal reduced the sentence, but the Supreme Court retried him in 2003 and he was executed."]],
+["hanlong","CN","firm","1997–",["漢龍集團","Hanlong Group"],["礦業、水電、房地產","Mining, hydropower, property"],["劉漢的企業集團，曾試圖收購澳洲礦業公司，是「企業化黑社會」的典型。","Liu Han's conglomerate, which once bid for an Australian miner — a textbook 'corporate mafia'."]],
+["jinlu","CN","firm","1990s–",["金路集團","Jinlu Group"],["上市公司","Listed company"],["由漢龍集團控股的上市公司，使黑社會資金進入資本市場。","A listed company controlled by Hanlong, bringing criminal money into the stock market."]],
+["jiayang","CN","firm","1990s",["嘉陽集團","Jiayang Group"],["商場、餐飲、服裝","Retail, restaurants, clothing"],["劉涌在瀋陽經營的企業集團，作為組織的合法外殼。","Liu Yong's conglomerate in Shenyang, serving as the group's legal front."]],
+["compound","CN","firm","2010s–2023",["電信詐騙園區","Scam compounds"],["跨境詐騙","Cross-border fraud"],["以拘禁、暴力強迫受害者從事電信詐騙的園區，受害者多為中國與東南亞民眾。","Compounds where trafficked workers were forced to run phone and online scams under threat of violence."]],
+["art294","CN","state","1997",["刑法第294條","Criminal Law Art. 294"],["黑社會性質組織罪","Mafia-type organisation offence"],["規定組織、經濟、行為、非法控制四特徵；2022年另施行《反有組織犯罪法》。","Defines four features: organisation, economic base, conduct and illegal control; supplemented by the 2022 Anti-Organised Crime Law."]],
+["saohei","CN","state","2018–2020",["掃黑除惡專項鬥爭","Anti-mafia campaign"],["全國三年運動","Three-year national campaign"],["同時打擊黑社會性質組織與其官員「保護傘」。","Targeted mafia-type groups and the officials who protected them."]],
+["exec15","CN","state","2014–2015",["劉漢案判決","Liu Han ruling"],["2014一審死刑，2015執行","Death sentence 2014; executed 2015"],["湖北咸寧中院審理，劉漢、劉維等人被判處死刑。","Tried in Xianning, Hubei; Liu Han, Liu Wei and others sentenced to death."]],
+["sc03","CN","state","2003",["最高法院提審劉涌","Supreme Court retrial of Liu Yong"],["改判死刑","Death sentence restored"],["最高人民法院罕見地提審並改判死刑，當日執行。","In a rare move the Supreme People's Court retried the case and restored the death sentence, carried out the same day."]],
+["trial25","CN","state","2025",["2025年果敢家族案判決","2025 Kokang family rulings"],["多名成員判處死刑","Several death sentences"],["中國法院以詐騙、故意殺人等罪判處明家等果敢家族多名成員死刑（一審）。","Chinese courts sentenced several Ming family members to death at first instance for fraud, murder and other crimes."]],
+].map(a=>({id:a[0],reg:a[1],type:a[2],yrs:a[3],name:{zh:a[4][0],en:a[4][1]},role:{zh:a[5][0],en:a[5][1]},desc:{zh:a[6][0],en:a[6][1]}}));
+const E=[
+["taoka","yamaguchi","lead"],["tsukasa","yamaguchi","lead"],["yamaguchi","kobeyg","split"],["taoka","koyo","firm"],["taoka","geinosha","firm"],
+["ishii","inagawa","lead"],["ishii","hokusho","firm"],["hokusho","tokyu","firm"],["sagawa","hokusho","firm"],["sagawa","botaiho","state"],
+["botaiho","yamaguchi","state"],["botaiho","inagawa","state"],["haijo","yamaguchi","state"],["haijo","kobeyg","state"],
+["chenqili","bamboo","lead"],["changanle","bamboo","lead"],["changanle","cupp","firm"],["bamboo","jinan","firm"],["bamboo","shells","firm"],
+["lofuzhu","celestial","lead"],["celestial","yingzhong","split"],["yingzhong","jinrong","firm"],["yingzhong","yzsec","firm"],
+["yiqing","chenqili","state"],["yiqing","celestial","state"],["ruling12","lofuzhu","state"],["ocpa","bamboo","state"],["ocpa","celestial","state"],
+["aguerini","frconn","lead"],["mguerini","frconn","lead"],["aguerini","mguerini","kin"],["frconn","labs","firm"],["aguerini","nightlife","firm"],["mguerini","nightlife","firm"],
+["ubs","brise","state"],["brise","wagram","firm"],["dz","deal","firm"],["law2025","dz","state"],
+["wan","k14","lead"],["wan","vip","firm"],["wan","film","firm"],["wan","dongmei","firm"],["wan","hongmen","firm"],["dongmei","saixigang","firm"],
+["ofac","wan","state"],["ofac","dongmei","state"],["ofac","hongmen","state"],["macau99","wan","state"],["osco","sunyeeon","state"],["osco","k14","state"],["sunyeeon","wins","alleged"],
+["liuhan","liuhan_org","lead"],["liuwei","liuhan_org","lead"],["liuhan","liuwei","kin"],["liuhan","hanlong","firm"],["hanlong","jinlu","firm"],
+["liuyong","liuyong_org","lead"],["liuyong","jiayang","firm"],["ming","compound","firm"],
+["art294","liuhan_org","state"],["art294","liuyong_org","state"],["exec15","liuhan","state"],["exec15","liuwei","state"],["sc03","liuyong","state"],["trial25","ming","state"],["saohei","art294","state"]
+];
+const ESTY={lead:{c:"#1B2A41",d:""},kin:{c:"#C0392B",d:""},firm:{c:"#2F6F5E",d:"6 4"},split:{c:"#7A8494",d:"2 4"},state:{c:"#B07A1E",d:"1 3"},alleged:{c:"#9AA3B2",d:"10 6"}};
+let L=(new URLSearchParams(location.search).get("lang"))||"en";
+const show={lead:1,kin:1,firm:1,split:1,state:1,alleged:1};
+let sel=null,reg="all";
+const CW=320,PAD=20,W=CW*5+PAD*2,NW=144,NH=46,RH=58,svg=document.getElementById("g");
+// layout: per region column, per type block, 2 nodes per row
+const TOP=70;let H=0;
+const rowsOf=t=>Math.max(...REGS.map(r=>Math.ceil(N.filter(n=>n.reg===r&&n.type===t).length/2)));
+const BLK={};let yy=TOP;TYPES.forEach(t=>{BLK[t]=yy;yy+=rowsOf(t)*RH+34;});H=yy+10;
+REGS.forEach((r,ri)=>{TYPES.forEach(t=>{N.filter(n=>n.reg===r&&n.type===t).forEach((n,i)=>{const cx=PAD+ri*CW+CW/2;n.x=cx+(i%2?1:-1)*(NW/2+8);n.y=BLK[t]+Math.floor(i/2)*RH+NH/2;
+ if(N.filter(m=>m.reg===r&&m.type===t).length%2===1&&i===N.filter(m=>m.reg===r&&m.type===t).length-1)n.x=cx;});});});
+svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.style.width="100%";svg.style.minWidth="1100px";svg.style.height="auto";
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+const NS="http://www.w3.org/2000/svg";
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+const gBg=el("g",{}),gE=el("g",{}),gN=el("g",{});
+function drawBg(){gBg.innerHTML="";const u=UI[L];REGS.forEach((r,i)=>{const x=PAD+i*CW;el("rect",{x:x+4,y:10,width:CW-8,height:H-16,rx:12,fill:i%2?"#EEF1F5":"#F9FAFB"},gBg);
+ const t=el("text",{x:x+CW/2,y:42,"text-anchor":"middle","font-size":20,"font-weight":700,fill:RC[r]},gBg);t.textContent=u.regs[r];});
+ TYPES.forEach(t=>{const tt=el("text",{x:PAD+10,y:BLK[t]-8,"font-size":11,fill:"#8A94A6"},gBg);tt.textContent=u.types[t];});}
+const eEls=[];
+function path(a,b){const my=(a.y+b.y)/2;return `M${a.x},${a.y} C${a.x},${my} ${b.x},${my} ${b.x},${b.y}`;}
+function drawEdges(){gE.innerHTML="";eEls.length=0;E.forEach(e=>{const a=byId[e[0]],b=byId[e[1]],s=ESTY[e[2]];
+ const p=el("path",{d:path(a,b),class:"edge",stroke:s.c,"stroke-dasharray":s.d},gE);eEls.push({e,p});});vis();}
+const nEls={};
+function shape(n,g){const c=RC[n.reg];
+ if(n.type==="person")el("rect",{x:-NW/2,y:-NH/2,width:NW,height:NH,rx:NH/2,fill:c,stroke:c,"stroke-width":1.8},g);
+ else if(n.type==="org")el("rect",{x:-NW/2,y:-NH/2,width:NW,height:NH,rx:4,fill:c,stroke:c,"stroke-width":1.8,opacity:.88},g);
+ else if(n.type==="firm")el("rect",{x:-NW/2,y:-NH/2,width:NW,height:NH,rx:8,fill:"#fff",stroke:c,"stroke-width":1.8},g);
+ else el("rect",{x:-NW/2,y:-NH/2,width:NW,height:NH,rx:8,fill:"#FFF8EC",stroke:"#B07A1E","stroke-width":1.4,"stroke-dasharray":"4 3"},g);}
+function drawNodes(){gN.innerHTML="";N.forEach(n=>{const g=el("g",{class:"node",transform:`translate(${n.x},${n.y})`},gN);shape(n,g);
+ const filled=n.type==="person"||n.type==="org";const fc=filled?"#fff":(n.type==="state"?"#7A5410":RC[n.reg]);
+ const t=el("text",{"text-anchor":"middle",y:-2,fill:fc},g);t.textContent=n.name[L];
+ const y=el("text",{"text-anchor":"middle",y:14,class:"yr",fill:filled?"#E9ECF1":"#5B6475"},g);y.textContent=n.yrs;fit(t,NW-10);
+ nEls[n.id]=g;g.addEventListener("mouseenter",()=>hl(n.id));g.addEventListener("mouseleave",()=>hl(sel));g.addEventListener("pointerdown",ev=>drag(ev,n));});vis();}
+function fit(t,w){let fs=12.5;while(t.getComputedTextLength()>w&&fs>8.5){fs-=0.5;t.style.fontSize=fs+"px";}}
+function inReg(n){return reg==="all"||n.reg===reg;}
+function vis(){N.forEach(n=>nEls[n.id]&&nEls[n.id].classList.toggle("hide",!inReg(n)));
+ eEls.forEach(o=>o.p.classList.toggle("hide",!show[o.e[2]]||!inReg(byId[o.e[0]])||!inReg(byId[o.e[1]])));}
+function nbrs(id){const s=new Set([id]);E.forEach(e=>{if(!show[e[2]])return;if(e[0]===id)s.add(e[1]);if(e[1]===id)s.add(e[0]);});return s;}
+function hl(id){if(!id){Object.values(nEls).forEach(g=>g.classList.remove("dim"));eEls.forEach(o=>o.p.classList.remove("dim"));return;}
+ const s=nbrs(id);for(const k in nEls)nEls[k].classList.toggle("dim",!s.has(k));eEls.forEach(o=>o.p.classList.toggle("dim",!(o.e[0]===id||o.e[1]===id)));}
+function drag(ev,n){ev.preventDefault();const pt=svg.createSVGPoint();let moved=false;const g=nEls[n.id];g.style.cursor="grabbing";
+ const mv=e=>{pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());if(Math.abs(p.x-n.x)+Math.abs(p.y-n.y)>2)moved=true;n.x=p.x;n.y=p.y;g.setAttribute("transform",`translate(${n.x},${n.y})`);eEls.forEach(o=>{if(o.e[0]===n.id||o.e[1]===n.id)o.p.setAttribute("d",path(byId[o.e[0]],byId[o.e[1]]));});};
+ const up=()=>{window.removeEventListener("pointermove",mv);window.removeEventListener("pointerup",up);g.style.cursor="";if(!moved)select(n.id);};
+ window.addEventListener("pointermove",mv);window.addEventListener("pointerup",up);}
+function select(id){sel=id;hl(id);panel();}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function panel(){const u=UI[L],P=document.getElementById("panel");if(!sel){P.innerHTML=`<p style="color:#5B6475">${u.hint}</p><p class="warn">${u.warn}</p>`;return;}
+ const n=byId[sel];let h=`<span class="tag" style="background:${RC[n.reg]}">${u.regs[n.reg]}</span><span class="tag" style="background:#5B6475">${u.types[n.type]}</span><h2>${esc(n.name[L])}</h2><div class="meta">${esc(n.role[L])} · ${esc(n.yrs)}</div><p>${esc(n.desc[L])}</p><h3>${u.links}</h3><ul>`;
+ E.forEach(e=>{if(e[0]===sel||e[1]===sel){const o=byId[e[0]===sel?e[1]:e[0]];h+=`<li><span style="color:${ESTY[e[2]].c}">${u.edges[e[2]]}</span> · <a data-id="${o.id}">${esc(o.name[L])}</a></li>`;}});
+ P.innerHTML=h+`</ul><p class="warn" style="margin-top:16px">${u.warn}</p>`;P.querySelectorAll("a[data-id]").forEach(a=>a.onclick=()=>{const o=byId[a.dataset.id];if(!inReg(o)){reg="all";regs();vis();}select(a.dataset.id);});}
+function regs(){const u=UI[L],R=document.getElementById("regs");R.innerHTML=["all",...REGS].map(r=>`<button data-r="${r}" class="${reg===r?"on":""}" style="${reg===r?`background:${RC[r]||"#1B2A41"};border-color:${RC[r]||"#1B2A41"}`:""}">${u.regs[r]}</button>`).join("");
+ R.querySelectorAll("button").forEach(b=>b.onclick=()=>{reg=b.dataset.r;regs();vis();hl(sel);});}
+function legend(){const u=UI[L];let h="";
+ const sw={org:"background:#5B6475;border-color:#5B6475;border-radius:2px",person:"background:#5B6475;border-color:#5B6475;border-radius:8px",firm:"background:#fff;border-color:#5B6475;border-radius:4px",state:"background:#FFF8EC;border-color:#B07A1E;border-style:dashed;border-radius:4px"};
+ TYPES.forEach(k=>{h+=`<span class="k"><span class="shape" style="${sw[k]}"></span>${u.types[k]}</span>`;});
+ h+=`<span style="width:10px"></span>`;for(const k in ESTY){h+=`<label><input type="checkbox" data-e="${k}" ${show[k]?"checked":""}><span class="ln" style="border-top-color:${ESTY[k].c};border-top-style:${ESTY[k].d?"dashed":"solid"}"></span>${u.edges[k]}</label>`;}
+ const lg=document.getElementById("legend");lg.innerHTML=h;lg.querySelectorAll("input").forEach(i=>i.onchange=()=>{show[i.dataset.e]=i.checked?1:0;vis();hl(sel);});}
+function render(){const u=UI[L];document.documentElement.lang=L==="zh"?"zh-Hant":L;document.title=u.t;
+ ["t","st","ah","ap","ap2","sh"].forEach(k=>document.getElementById(k).textContent=u[k]);
+ document.getElementById("src").innerHTML=u.src.map(s=>`<li>${esc(s)}</li>`).join("");
+ document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+ regs();legend();drawBg();drawEdges();drawNodes();hl(sel);panel();}
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{L=b.dataset.l;render();});
+render();
+</script>
+</body>
+</html>
