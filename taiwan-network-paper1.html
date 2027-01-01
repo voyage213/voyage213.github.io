@@ -87,7 +87,7 @@
 <div class="wrap">
   <h1>美國保守派網絡與對台態度圖</h1>
   <div class="sub">節點顏色＝對台態度｜連線＝派系歸屬（MAGA／America First／福音派）｜形狀＝現任身分｜2026 年 7 月編碼，12 月更新。拖曳節點、滑鼠懸停看依據、點擊聚焦鄰接網絡。</div>
-  <div class="sub">本圖對應 SPSA 2027 論文 Paper 1 的圖 1，共 87 個人物與組織。另有 <a href="taiwan-network.html" style="color:inherit">280 位共和黨人物的派系與對台立場圖</a>。</div>
+  <div class="sub">本圖對應 SPSA 2027 論文 Paper 1 的圖 1，共 88 個人物與組織。另有 <a href="taiwan-network.html" style="color:inherit">280 位共和黨人物的派系與對台立場圖</a>。</div>
 
   <div class="panel">
     <div class="controls">
@@ -128,7 +128,7 @@
       <span class="li"><svg width="14" height="14"><path d="M7 2 L13 12 L1 12 Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>州長</span>
       <span class="li"><svg width="14" height="14"><path d="M4 2 L10 2 L13 7 L10 12 L4 12 L1 7 Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>媒體／智庫</span>
       <span class="li"><svg width="14" height="14"><path d="M7 1 L12.7 5.2 L10.5 12 L3.5 12 L1.3 5.2 Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>宗教領袖</span>
-      <span class="li" style="margin-left:8px">◌ 虛線外框＝已離任</span>
+      <span class="li" style="margin-left:8px">◌ 虛線外框＝已離任｜虛線連線＝歷史歸屬</span>
     </div>
   </div>
 
@@ -242,11 +242,12 @@ const NODES = [
   {id:"perkins", n:"Tony Perkins", role:"Family Research Council", cat:"rel", f:["EV"], s:"pro", note:"以反中共迫害敘事連結台灣民主自由——友台道德框架生產者"},
   {id:"graham", n:"Franklin Graham", role:"佈道家", cat:"rel", f:["EV","MAGA"], s:"unk", note:"川普堅定盟友"},
   {id:"jeffress", n:"Robert Jeffress", role:"達拉斯第一浸信會主任牧師", cat:"rel", f:["EV","MAGA"], s:"unk", note:"講壇政治化代表"},
-  {id:"mohler", n:"Al Mohler", role:"南方浸信會神學院院長", cat:"rel", f:["EV"], s:"unk", note:"批評→支持川普的軌跡個案"}
+  {id:"mohler", n:"Al Mohler", role:"南方浸信會神學院院長", cat:"rel", f:["EV"], s:"unk", note:"批評→支持川普的軌跡個案"},
+  {id:"fmrA", n:"前眾議員 A", role:"前共和黨籍聯邦眾議員", cat:"rep", f:["AFh"], s:"pro", departed:true, note:"有支持台灣的紀錄；虛線連線表示歷史歸屬"}
 ];
 
 const STANCE = { pro:{label:"嚇阻型挺台", v:"--st-pro"}, cond:{label:"條件式／交易式", v:"--st-cond"}, anti:{label:"反介入／反援助", v:"--st-anti"}, unk:{label:"未明／混合", v:"--st-unk"} };
-const FACTION = { MAGA:{label:"MAGA", v:"--maga"}, AF:{label:"America First", v:"--af"}, EV:{label:"福音派", v:"--ev"} };
+const FACTION = { MAGA:{label:"MAGA", v:"--maga"}, AF:{label:"America First", v:"--af"}, EV:{label:"福音派", v:"--ev"}, AFh:{label:"America First（歷史）", v:"--af", hist:true} };
 const CATLABEL = { sen:"參議員", rep:"眾議員", exec:"行政部門", gov:"州長", org:"媒體／智庫／草根", rel:"宗教領袖" };
 
 const svg = document.getElementById('net');
@@ -258,7 +259,7 @@ const hubs = NODES.filter(d => d.hub);
 const people = NODES.filter(d => !d.hub);
 hubs.forEach(h => { h.fx = h.x; h.fy = h.y; });
 people.forEach((d, i) => {
-  const anchors = d.f.map(f => hubs.find(h => h.id === f));
+  const anchors = d.f.map(f => hubs.find(h => h.id === (f === "AFh" ? "AF" : f)));
   const ax = anchors.reduce((s, a) => s + a.x, 0) / anchors.length;
   const ay = anchors.reduce((s, a) => s + a.y, 0) / anchors.length;
   d.x = ax + Math.cos(i * 2.4) * (90 + (i % 7) * 22);
@@ -267,7 +268,7 @@ people.forEach((d, i) => {
 });
 
 const links = [];
-people.forEach(d => d.f.forEach(f => links.push({ src: d, tgt: hubs.find(h => h.id === f), fac: f })));
+people.forEach(d => d.f.forEach(f => links.push({ src: d, tgt: hubs.find(h => h.id === (f === "AFh" ? "AF" : f)), fac: f })));
 
 const gEdges = document.createElementNS(NS, 'g');
 const gNodes = document.createElementNS(NS, 'g');

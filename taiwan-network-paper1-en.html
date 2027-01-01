@@ -87,7 +87,7 @@
 <div class="wrap">
   <h1>U.S. Conservative Networks and Taiwan Stances</h1>
   <div class="sub">Node color = Taiwan stance | Edges = faction membership (MAGA / America First / Evangelical) | Shape = current role | Coded July 2026, updated December 2026. Drag nodes, hover for the evidence, click to focus one node's network.</div>
-  <div class="sub">This map corresponds to Figure 1 of the SPSA 2027 paper (Paper 1) and covers 87 people and organizations. See also the <a href="taiwan-network-en.html" style="color:inherit">map of 280 Republicans, their factions and positions on Taiwan</a>.</div>
+  <div class="sub">This map corresponds to Figure 1 of the SPSA 2027 paper (Paper 1) and covers 88 people and organizations. See also the <a href="taiwan-network-en.html" style="color:inherit">map of 280 Republicans, their factions and positions on Taiwan</a>.</div>
 
   <div class="panel">
     <div class="controls">
@@ -128,7 +128,7 @@
       <span class="li"><svg width="14" height="14"><path d="M7 2 L13 12 L1 12 Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Governor</span>
       <span class="li"><svg width="14" height="14"><path d="M4 2 L10 2 L13 7 L10 12 L4 12 L1 7 Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Media / think tank</span>
       <span class="li"><svg width="14" height="14"><path d="M7 1 L12.7 5.2 L10.5 12 L3.5 12 L1.3 5.2 Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Religious leader</span>
-      <span class="li" style="margin-left:8px">◌ dashed outline = departed</span>
+      <span class="li" style="margin-left:8px">◌ dashed outline = departed | dashed edge = historical membership</span>
     </div>
   </div>
 
@@ -241,11 +241,12 @@ const NODES = [
   {id:"perkins", n:"Tony Perkins", role:"Family Research Council", cat:"rel", f:["EV"], s:"pro", note:"Links Taiwan's democracy to anti-CCP persecution narratives — producer of the Taiwan-friendly moral frame"},
   {id:"graham", n:"Franklin Graham", role:"Evangelist", cat:"rel", f:["EV","MAGA"], s:"unk", note:"Steadfast Trump ally among evangelical leaders"},
   {id:"jeffress", n:"Robert Jeffress", role:"Senior pastor, First Baptist Dallas", cat:"rel", f:["EV","MAGA"], s:"unk", note:"Emblematic of pulpit politicization"},
-  {id:"mohler", n:"Al Mohler", role:"President, Southern Baptist Theological Seminary", cat:"rel", f:["EV"], s:"unk", note:"Trajectory from Trump critic to supporter"}
+  {id:"mohler", n:"Al Mohler", role:"President, Southern Baptist Theological Seminary", cat:"rel", f:["EV"], s:"unk", note:"Trajectory from Trump critic to supporter"},
+  {id:"fmrA", n:"Former Member A", role:"Former Republican House member", cat:"rep", f:["AFh"], s:"pro", departed:true, note:"Record of support for Taiwan; the dashed edge marks a historical affiliation"}
 ];
 
 const STANCE = { pro:{label:"Deterrence hawk", v:"--st-pro"}, cond:{label:"Conditional / transactional", v:"--st-cond"}, anti:{label:"Anti-intervention / anti-aid", v:"--st-anti"}, unk:{label:"Unclear / mixed", v:"--st-unk"} };
-const FACTION = { MAGA:{label:"MAGA", v:"--maga"}, AF:{label:"America First", v:"--af"}, EV:{label:"Evangelical", v:"--ev"} };
+const FACTION = { MAGA:{label:"MAGA", v:"--maga"}, AF:{label:"America First", v:"--af"}, EV:{label:"Evangelical", v:"--ev"}, AFh:{label:"America First (historical)", v:"--af", hist:true} };
 const CATLABEL = { sen:"Senator", rep:"House member", exec:"Executive branch", gov:"Governor", org:"Media / think tank / grassroots", rel:"Religious leader" };
 
 const svg = document.getElementById('net');
@@ -256,7 +257,7 @@ const hubs = NODES.filter(d => d.hub);
 const people = NODES.filter(d => !d.hub);
 hubs.forEach(h => { h.fx = h.x; h.fy = h.y; });
 people.forEach((d, i) => {
-  const anchors = d.f.map(f => hubs.find(h => h.id === f));
+  const anchors = d.f.map(f => hubs.find(h => h.id === (f === "AFh" ? "AF" : f)));
   const ax = anchors.reduce((s, a) => s + a.x, 0) / anchors.length;
   const ay = anchors.reduce((s, a) => s + a.y, 0) / anchors.length;
   d.x = ax + Math.cos(i * 2.4) * (90 + (i % 7) * 22);
@@ -265,7 +266,7 @@ people.forEach((d, i) => {
 });
 
 const links = [];
-people.forEach(d => d.f.forEach(f => links.push({ src: d, tgt: hubs.find(h => h.id === f), fac: f })));
+people.forEach(d => d.f.forEach(f => links.push({ src: d, tgt: hubs.find(h => h.id === (f === "AFh" ? "AF" : f)), fac: f })));
 
 const gEdges = document.createElementNS(NS, 'g');
 const gNodes = document.createElementNS(NS, 'g');
